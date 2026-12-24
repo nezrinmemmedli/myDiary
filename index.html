@@ -153,6 +153,47 @@ body:has(#auth:not([hidden])){background:radial-gradient(circle at center,#f6efe
 @media (prefers-reduced-motion:reduce){.ab-book,.ab-cover,.ab-sheet{transition:none!important}}
 </style>
 <style>
+/* giriş ekranının əlavələri (kitab görünüşünə uyğun) */
+.pwwrap{position:relative;display:block}
+.pwwrap .input{padding-right:42px}
+.pweye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;background:transparent;color:#7c624d;border-radius:8px;cursor:pointer;display:grid;place-items:center}
+.pweye:hover{background:rgba(110,59,59,.1)}.pweye:focus-visible{outline:2px solid #6e3b3b}
+.pwmeter{display:flex;align-items:center;gap:10px;margin-top:-4px;font-size:12px;color:#7c624d}
+.pwmeter[hidden],.pwmatch[hidden]{display:none}
+.pwbars{display:flex;gap:4px;flex:0 0 112px}.pwbars i{flex:1;height:5px;border-radius:3px;background:rgba(110,59,59,.15)}
+.pwmeter[data-lv=weak] .pwbars i.on{background:#d33}.pwmeter[data-lv=mid] .pwbars i.on{background:#e8a317}.pwmeter[data-lv=strong] .pwbars i.on{background:#2e9e5b}
+.pwmeter[data-lv=weak] b{color:#d33}.pwmeter[data-lv=mid] b{color:#b87a00}.pwmeter[data-lv=strong] b{color:#2e9e5b}
+.pwmatch{margin:-4px 0 0;font-size:12px}.pwmatch.ok{color:#2e9e5b}.pwmatch.bad{color:#d33}
+.rem{display:flex;align-items:center;gap:8px;font-size:13px;color:#5b4636;cursor:pointer}
+.rem input{width:16px;height:16px;accent-color:#6e3b3b}
+#a-social{display:grid;gap:8px;margin-bottom:12px}
+#a-social[hidden]{display:none}
+.btn.soc{display:flex;align-items:center;justify-content:center;gap:10px;background:#fffaf2;border:1px solid #d9c7ae;color:#3b2a20;font-weight:600}
+.btn.soc:hover{background:#fff3e1}
+.or{display:flex;align-items:center;gap:10px;color:#9a8670;font-size:12px;margin:2px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:#e0d2bd}
+.linklike{border:0;background:none;padding:0;margin:0;font:inherit;color:#6e3b3b;text-decoration:underline;cursor:pointer}
+.legal-links{text-align:center}
+.legal-dlg{max-width:560px;max-height:84vh;overflow:auto;text-align:left}
+.legal-dlg h3{margin:14px 0 4px;font-size:15px}
+.legal-dlg p{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+html[lang=en] .agr{margin-left:-.25em}
+</style>
+<style>
+#lang-sw{position:fixed;left:10px;bottom:10px;z-index:9999;display:flex;gap:0;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.92);box-shadow:0 2px 10px rgba(0,0,0,.25);border:1px solid rgba(0,0,0,.15);font:700 11px/1 system-ui,sans-serif}
+#lang-sw button{border:0;background:transparent;color:#444;padding:7px 10px;cursor:pointer;letter-spacing:.5px;min-width:34px}
+#lang-sw button[aria-pressed="true"]{background:#6b1f2a;color:#fff}
+#lang-sw button:focus-visible{outline:2px solid #6b1f2a;outline-offset:-2px}
+@media print{#lang-sw{display:none}}
+/* uzun (xüsusilə ingilis) mətnli düymələr sətirə bölünsün, çərçivədən çıxmasın */
+.btn.wide,.ab-card .btn{white-space:normal;text-align:center;line-height:1.25;padding-top:9px;padding-bottom:9px;height:auto;max-width:100%}
+.ab-card .btn.ghost{font-size:.92em}
+
+.vwarn{margin:0;padding:10px 12px;border:1px solid #d33;border-left-width:4px;border-radius:10px;background:rgba(220,38,38,.08);color:#c01616;font-weight:600;font-size:.92rem;line-height:1.4}
+.vwarn b{font-weight:800}
+:root[data-theme="dark"] .vwarn{color:#ff8a8a}
+</style>
+<style>
 /* ===== 03-qabiq.css =====
    Bloknotun üz qabığı (SVG qabıq) üçün kiçik üslublar.
    Qeyd: faylların yüklənmə sırası index.html-dədir; sonrakı fayl əvvəlkini üstələyə bilər. ===== */
@@ -345,6 +386,27 @@ body:has(#auth:not([hidden])){background:radial-gradient(circle at center,#f6efe
 #book.drawing.fillmode .page{cursor:copy}
 #book.drawing.fillmode .tb[data-type="draw"] .dr path{pointer-events:all}
 #ctx-draw .sw-none{background:linear-gradient(135deg,#fff 45%,#e11d48 45% 55%,#fff 55%)}
+
+#dr-ring{position:fixed;z-index:9998;border:2px solid #6b1f2a;background:rgba(107,31,42,.08);border-radius:50%;pointer-events:none}
+#dr-ring[hidden]{display:none}
+</style>
+<style>
+.findbar{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.findbar[hidden]{display:none}
+.fb-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fb-row input{flex:1 1 200px;min-width:0;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);color:inherit;font:inherit}
+.fb-row .btn{min-height:40px;padding:0 12px}
+#fb-count{font-size:.85rem;color:var(--muted);flex:1 1 100%}
+.fb-list{list-style:none;margin:8px 0 0;padding:0;max-height:190px;overflow:auto;display:grid;gap:4px}
+.fb-list button{display:block;width:100%;text-align:left;border:1px solid transparent;background:transparent;border-radius:8px;padding:6px 8px;cursor:pointer;color:inherit;font:inherit;font-size:.9rem}
+.fb-list button:hover,.fb-list button.on{background:rgba(255,214,0,.16);border-color:rgba(200,160,0,.5)}
+.fb-list b{margin-right:6px}.fb-list em{font-style:normal;color:var(--muted);font-size:.8rem;margin-right:6px}
+.fb-list span{color:var(--muted)}
+.fb-list mark,.hl-mirror mark{background:rgba(255,214,0,.6);color:inherit;border-radius:3px}
+.hl-mirror{position:absolute;color:transparent;pointer-events:none;white-space:pre-wrap;overflow-wrap:break-word;word-wrap:break-word;overflow:hidden;box-sizing:border-box;z-index:3;background:none}
+.hl-mirror mark{color:transparent;mix-blend-mode:multiply}
+.hl-hit{background:rgba(255,214,0,.6)!important;border-radius:3px;outline:2px solid rgba(200,160,0,.7)}
+@media print{.findbar{display:none}}
 </style>
 <style>
 /* ===== 06-musiqi.css =====
@@ -381,6 +443,25 @@ body:has(#auth:not([hidden])){background:radial-gradient(circle at center,#f6efe
 .vnote.playing .vplay{background:transparent}.vnote.playing .vplay span{opacity:0}
 .vnote .vring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#25D366 var(--p,0%),transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.6cqw),#000 calc(100% - 2.4cqw));mask:radial-gradient(farthest-side,transparent calc(100% - 2.6cqw),#000 calc(100% - 2.4cqw));pointer-events:none}
 .vnote .vdur{position:absolute;left:50%;bottom:9cqw;transform:translateX(-50%);font:600 7cqw 'Instrument Sans',system-ui,sans-serif;background:rgba(0,0,0,.55);color:#fff;padding:.6cqw 3.2cqw;border-radius:6cqw;pointer-events:none}
+</style>
+<style>
+/* ===== 07e-ses-qeydi.css ===== səs qeydi qutusu (.anote) və yazma pəncərəsi */
+.tb[data-type="audio"]{padding:0;touch-action:none;cursor:grab;container-type:inline-size}
+.anote{position:relative;width:100%;height:100%;display:flex;align-items:center;gap:3.2cqw;padding:0 4cqw 0 2.6cqw;border-radius:99px;background:#fffaf2;border:.45cqw solid #d9c7ae;box-shadow:0 1cqw 3cqw -1cqw rgba(60,40,20,.35);box-sizing:border-box;overflow:hidden}
+.anote .aplay{flex:0 0 auto;height:78%;aspect-ratio:1;border:0;border-radius:50%;background:#6e3b3b;display:grid;place-items:center;cursor:pointer;padding:0}
+.anote .aplay svg{width:46%;height:46%;fill:#fffaf2}
+.anote.playing .aplay svg{display:none}
+.anote.playing .aplay::before{content:"";width:34%;height:34%;border-left:.9cqw solid #fffaf2;border-right:.9cqw solid #fffaf2;box-sizing:border-box;width:30%;height:36%}
+.anote .abars{flex:1;height:60%;display:flex;align-items:center;gap:.7cqw;min-width:0}
+.anote .abars i{flex:1;background:#d5c3aa;border-radius:2px;min-width:1px;transition:background .15s}
+.anote .abars i.on{background:#6e3b3b}
+.anote .adur{flex:0 0 auto;font:600 3.6cqw 'Instrument Sans',system-ui,sans-serif;color:#7a604e;white-space:nowrap}
+#ar-meter{display:flex;align-items:center;justify-content:center;gap:5px;height:90px;margin:6px 0}
+#ar-meter i{width:7px;height:100%;border-radius:4px;background:#FF3B30;transform:scaleY(.12);transition:transform .08s}
+#ar-meter[hidden]{display:none}
+#ar-play{width:100%;margin:10px 0}
+#ar-play[hidden]{display:none}
+#ar-timer{font:700 28px/1 'Instrument Sans',system-ui,sans-serif;margin:4px 0}
 </style>
 <style>
 /* ===== 08-ref.css =====
@@ -599,6 +680,7 @@ input[type="color"].pick{width:34px;height:34px;padding:0;border:0;background:no
 </style>
 </head>
 <body>
+<div id="lang-sw" role="group" aria-label="Language"><button type="button" data-lang="az" aria-pressed="true" title="Azərbaycanca">AZ</button><button type="button" data-lang="en" aria-pressed="false" title="English">EN</button></div>
 <!-- Xəta göstəricisi: fayl çatışmasa və ya kodda səhv olsa, səhifənin altında qırmızı yazı çıxır. -->
 <div id="emo-pop" class="emo-pop" hidden role="dialog" aria-label="Emoji seç">
   <input id="emo-q" class="input" type="search" placeholder="Emoji axtar: ürək, pişik, pizza…" autocomplete="off">
@@ -635,17 +717,29 @@ window.addEventListener('error', function (e) {
       <button type="button" role="tab" id="tab-login" aria-selected="true">Daxil ol</button>
       <button type="button" role="tab" id="tab-signup" aria-selected="false">Qeydiyyat</button>
     </div>
+    <div id="a-social" hidden>
+      <button class="btn wide soc" id="sb-google" type="button"><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3A12 12 0 0 1 12 24a12 12 0 0 1 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7A20 20 0 0 0 24 4a20 20 0 1 0 19.6 16.1z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8A12 12 0 0 1 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7A20 20 0 0 0 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A12 12 0 0 1 12.7 28l-6.5 5A20 20 0 0 0 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.300-.1-2.600-.4-3.900z"/></svg><span>Google ilə davam et</span></button>
+      <button class="btn wide soc" id="sb-passkey" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 9-5.2M17 14v7M17 17h3M17 20h2"/><circle cx="17" cy="12" r="2"/></svg><span>Passkey ilə daxil ol</span></button>
+      <button class="btn wide soc" id="sb-apple" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.500 2-3.700 2.100-3.800-1.100-1.700-2.900-1.900-3.500-1.900-1.500-.2-2.900.9-3.700.9s-1.900-.9-3.200-.8c-1.600 0-3.100 1-4 2.400-1.700 3-.4 7.400 1.200 9.800.8 1.200 1.800 2.500 3 2.400 1.200 0 1.700-.8 3.100-.8s1.900.8 3.200.8c1.300 0 2.100-1.200 2.900-2.400.9-1.400 1.300-2.700 1.300-2.800-.1 0-2.400-1-2.400-3.800zM14 5.300c.7-.8 1.100-1.900 1-3-1 0-2.100.6-2.800 1.400-.6.700-1.200 1.800-1 2.900 1.100.1 2.200-.5 2.800-1.300z"/></svg><span>Apple ilə davam et</span></button>
+      <div class="or"><span>və ya</span></div>
+    </div>
     <form id="auth-form" novalidate>
       <div class="row" id="a-accs" hidden></div>
+      <div id="row-uname" hidden><label class="lbl" for="a-uname">İstifadəçi adı</label><input id="a-uname" class="input" autocomplete="nickname" maxlength="24" placeholder="məs: nezrin"></div>
       <div><label class="lbl" for="a-name">Ad</label><input id="a-name" class="input" autocomplete="username" maxlength="40"></div>
       <div><label class="lbl" for="a-pass">Şifrə</label><input id="a-pass" class="input" type="password" autocomplete="current-password" maxlength="64"></div>
+      <div id="pw-meter" class="pwmeter" data-lv="weak" hidden><span class="pwbars"><i></i><i></i><i></i><i></i></span><span class="pwtxt">Şifrənin gücü: <b id="pw-lbl"></b></span></div>
       <div id="row-pass2" hidden><label class="lbl" for="a-pass2">Şifrəni təkrarla</label><input id="a-pass2" class="input" type="password" autocomplete="new-password" maxlength="64"></div>
+      <p id="pw-match" class="pwmatch" hidden></p>
+      <label id="row-remember" class="rem" hidden><input type="checkbox" id="a-remember" checked><span>Məni xatırla</span></label>
       <p class="msg" id="a-msg" role="alert"></p>
       <button class="btn primary wide" id="a-submit" type="submit">Daxil ol</button>
     </form>
     <button class="btn ghost wide" id="a-forgot" type="button" hidden style="margin-top:10px">Giriş şifrəmi unutdum</button>
     <button class="btn ghost wide" id="a-reset" type="button" hidden style="margin-top:10px">Giriş işləmir? Ad və şifrəni yenidən yarat</button>
     <p class="note" id="a-note"></p>
+    <p class="note legal-links" id="a-agree" hidden>Qeydiyyatdan keçməklə <button type="button" class="linklike" data-legal="privacy">Məxfilik siyasəti</button> və <button type="button" class="linklike" data-legal="terms">İstifadə şərtləri</button><span class="agr"> ilə razılaşırsan.</span></p>
+    <p class="note legal-links" id="a-links"><button type="button" class="linklike" data-legal="privacy">Məxfilik siyasəti</button> · <button type="button" class="linklike" data-legal="terms">İstifadə şərtləri</button></p>
         </div>
       </div>
       <!-- Ortada çevrilən cizgili vərəqlər -->
@@ -666,6 +760,7 @@ window.addEventListener('error', function (e) {
   <div class="card auth-card">
     <h1 class="brand" id="v-title">Qeydlərini aç</h1>
     <p class="lead" id="v-lead"></p>
+    <p class="vwarn" role="note"><b>Diqqət:</b> Bu qeyd şifrəsi unudulsa, heç kim (o cümlədən biz) yazılarını qaytara bilməz. Onu təhlükəsiz yerdə saxla.</p>
     <form id="vault-form" novalidate style="display:grid;gap:14px">
       <div><label class="lbl" id="v-l1" for="v-pass">Qeyd şifrəsi</label><input id="v-pass" class="input" type="password" autocomplete="current-password" maxlength="128"></div>
       <div id="v-row2" hidden><label class="lbl" for="v-pass2">Şifrəni təkrarla</label><input id="v-pass2" class="input" type="password" autocomplete="new-password" maxlength="128"></div>
@@ -673,6 +768,7 @@ window.addEventListener('error', function (e) {
       <p class="msg" id="v-msg" role="alert"></p>
       <button class="btn primary wide" id="v-submit" type="submit">Davam et</button>
     </form>
+    <button class="btn ghost wide" id="v-pk" type="button" hidden style="margin-top:10px">Bu cihaz üçün Passkey əlavə et</button>
     <button class="btn ghost wide" id="v-out" type="button" style="margin-top:10px">Çıxış</button>
     <p class="note" id="v-note"></p>
   </div>
@@ -782,7 +878,6 @@ window.addEventListener('error', function (e) {
       <fieldset>
         <legend>Hazır üz qabığı dizaynları</legend>
         <div class="dstrip" id="c-designs"></div>
-        <div class="row" style="margin-top:6px"><button class="btn" id="c-import" type="button">JSON faylından bloknotlar yüklə</button><input type="file" id="c-jfile" accept="application/json,.json" hidden><span class="muted small" id="c-jmsg" role="status"></span></div>
       </fieldset>
       <fieldset>
         <legend>Üz qabığını özün hazırla</legend>
@@ -817,8 +912,20 @@ window.addEventListener('error', function (e) {
     <input id="ed-title" class="title-input" maxlength="40" aria-label="Bloknotun adı">
     <span id="save-state" role="status"></span>
     <div class="spacer"></div>
+    <button class="btn" id="ed-find" type="button" aria-pressed="false" title="Bloknotda axtar (Ctrl+F)"><i data-i="search"></i>Axtar</button>
     <button class="btn primary" id="ed-save" type="button"><i data-i="save"></i>Yadda saxla</button>
   </header>
+
+  <div class="findbar" id="findbar" hidden role="search">
+    <div class="fb-row">
+      <input id="fb-q" type="search" placeholder="Bu bloknotda axtar…" aria-label="Axtar" autocomplete="off" spellcheck="false">
+      <button class="btn" id="fb-prev" type="button" title="Əvvəlki nəticə" aria-label="Əvvəlki nəticə"><i data-i="chevL"></i></button>
+      <button class="btn" id="fb-next" type="button" title="Növbəti nəticə" aria-label="Növbəti nəticə"><i data-i="chevR"></i></button>
+      <button class="btn ghost" id="fb-close" type="button">Bağla</button>
+      <span id="fb-count" role="status" aria-live="polite"></span>
+    </div>
+    <ul class="fb-list" id="fb-list"></ul>
+  </div>
 
   <div class="fmt" id="fmt" role="toolbar" aria-label="Alətlər">
     <div class="grp">
@@ -829,6 +936,7 @@ window.addEventListener('error', function (e) {
       <button class="btn" id="t-draw" type="button" aria-pressed="false" title="Paint kimi sərbəst çək"><i data-i="pen"></i>Çək</button>
       <button class="btn" id="t-mus" type="button"><i data-i="music"></i>Musiqi</button>
       <button class="btn" id="t-vid" type="button"><i data-i="video"></i>Video qeyd</button>
+      <button class="btn" id="t-aud" type="button"><i data-i="mic"></i>Səs qeydi</button>
       <button class="btn" id="t-pin" type="button"><i data-i="lock"></i>PIN təyin et</button>
       <input type="file" id="f-file" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
     </div>
@@ -890,7 +998,8 @@ window.addEventListener('error', function (e) {
         <button class="btn" type="button" data-dt="rect" aria-pressed="false" title="Düzbucaqlı (Shift: kvadrat)">Düzbucaqlı</button>
         <button class="btn" type="button" data-dt="ellipse" aria-pressed="false" title="Ellips (Shift: dairə)">Ellips</button>
         <button class="btn" type="button" data-dt="fill" aria-pressed="false" title="Bağlı fiqurun içinə basıb rənglə doldur">Doldur</button>
-        <button class="btn" type="button" data-dt="erase" aria-pressed="false">Pozan</button>
+        <button class="btn" type="button" data-dt="erase" aria-pressed="false" title="Yalnız toxunduğun hissəni silir">Pozan</button>
+        <button class="btn" type="button" data-dt="delshape" aria-pressed="false" title="Toxunduğun cızığı və ya fiquru bütövlükdə silir">Fiquru sil</button>
       </div>
       <div class="grp"><span class="tag">Dolgu</span><span id="dr-fsw" style="display:inline-flex;gap:6px;flex-wrap:wrap"></span><input type="color" id="dr-fcolor" value="#fde68a" aria-label="Dolgu rəngi"></div>
       <div class="grp"><span class="tag">Rəng</span><span id="dr-sw" style="display:inline-flex;gap:6px;flex-wrap:wrap"></span><input type="color" id="dr-color" value="#000000" aria-label="Öz rəngin"></div>
@@ -993,10 +1102,36 @@ window.addEventListener('error', function (e) {
     </div>
   </div>
 </div>
+<div class="vrec" id="arec" hidden role="dialog" aria-modal="true" aria-label="Səs qeydi">
+  <div class="vrec-box">
+    <h2 style="margin:0 0 4px;font-size:20px">Səs qeydi</h2>
+    <p class="muted small" style="margin:0 0 14px">Ən çox 3 dəqiqə. Səs bu cihazda saxlanılır.</p>
+    <div id="ar-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <audio id="ar-play" controls hidden></audio>
+    <div id="ar-timer" aria-live="off">0:00</div>
+    <p class="muted small" id="ar-msg" role="status" style="min-height:2.6em;margin:10px 0"></p>
+    <div class="row" style="justify-content:center">
+      <button class="btn primary" id="ar-rec" type="button">● Yaz</button>
+      <button class="btn" id="ar-stop" type="button" hidden>■ Dayandır</button>
+      <button class="btn primary" id="ar-add" type="button" hidden>Bloknota əlavə et</button>
+      <button class="btn" id="ar-redo" type="button" hidden>Yenidən yaz</button>
+    </div>
+    <div class="row" style="justify-content:center;margin-top:10px">
+      <button class="btn ghost" id="ar-file" type="button">Fayldan seç</button><input type="file" id="ar-in" accept="audio/*" hidden>
+      <button class="btn ghost" id="ar-cancel" type="button">Bağla</button>
+    </div>
+  </div>
+</div>
 <div class="modal" id="modal" hidden>
   <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="m-title-d">
     <h2 id="m-title-d"></h2><p id="m-text"></p>
     <div class="row"><button class="btn" id="m-cancel" type="button">Ləğv et</button><button class="btn danger" id="m-ok" type="button">Sil</button></div>
+  </div>
+</div>
+<div class="modal" id="legal" hidden>
+  <div class="dlg legal-dlg" role="dialog" aria-modal="true" aria-labelledby="legal-title">
+    <h2 id="legal-title"></h2><div id="legal-body"></div>
+    <div class="row"><button class="btn primary" id="legal-close" type="button">Bağla</button></div>
   </div>
 </div>
 <div id="toast" role="status" hidden></div>
@@ -1004,7 +1139,7 @@ window.addEventListener('error', function (e) {
 
 
 <!-- JS: sıra vacibdir (hamısı eyni qlobal sahəni bölüşür). Hər faylın nə etdiyi README.md-dədir. -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" crossorigin="anonymous"></script>
 <script>
 (() => {
 'use strict';
@@ -1015,10 +1150,130 @@ window.addEventListener('error', function (e) {
    anonKey: "anon" / "public" açarı. Bu açar gizli deyil, açıq olması normaldır, qoruma verilənlər bazasındakı RLS qaydalarındadır.
    ƏSLA "service_role" açarını bura yazma! ===== */
 const SB_CFG = {
-  url: 'https://mnstpzjlyrjtuwgoagxw.supabase.co',
-  anonKey: 'sb_publishable_xwvLRdo467D65JPB6SVRFQ_nS8k94bp'
+  url: '',
+  anonKey: ''
 };
 
+/* Avtomatik yaradılıb: AZ → EN lüğəti */
+const DICT_EN = {"bazar ertəsi":"monday","çərşənbə axşamı":"tuesday","çərşənbə":"wednesday","cümə axşamı":"thursday","cümə":"friday","şənbə":"saturday","Caveat (əl yazısı)":"Caveat (handwriting)","Kalam (əl yazısı)":"Kalam (handwriting)","IBM Plex Mono (makina)":"IBM Plex Mono (typewriter)","Instrument Sans (sadə)":"Instrument Sans (simple)","Ağ":"White","Krem":"Cream","Açıq mavi":"Light blue","Boz":"Gray","Qara":"Black","Boş":"Blank","Damalı":"Grid","Xəttli":"Lined","Nöqtəli":"Dotted","Qızıl":"Gold","Çəhrayı qızıl":"Rose gold","Gümüş":"Silver","Qəhvəyi":"Brown","Dəri":"Leather","Parça":"Fabric","Məxmər":"Velvet","Karton":"Cardboard","Əl yazısı":"Handwriting","Qələm yazısı":"Pen script","Klassik":"Classic","Zərif serif":"Elegant serif","Yazı maşını":"Typewriter","Qalın":"Bold","Sadə":"Simple","Ulduzlar":"Stars","Çələng":"Wreath","Dalğa":"Wave","Xətt rəsmi":"Line art","Çiçəklər":"Flowers","Ürəklər":"Hearts","Köhnə kağız":"Old paper","Çərçivə":"Frame","Yoxdur":"None","Lent":"Ribbon","Lövhə":"Plaque","Bant":"Tape","Çobanyastığı":"Chamomile","Ürək":"Heart","Nöqtələr":"Dots","Günlük":"Diary","Qırmızı":"Red","Çəhrayı":"Pink","Narıncı":"Orange","Sarı":"Yellow","Yaşıl":"Green","Mavi":"Blue","Bənövşəyi":"Purple","Cins":"Gender","Cinsin nədir?":"What is your gender?","Qadın":"Female","Kişi":"Male","Demək istəmirəm":"Prefer not to say","Sevdiyin rəng":"Favorite color","Ən çox sevdiyin rəng hansıdır?":"What is your favorite color?","Sevmədiyin rəng":"Least favorite color","Ən çox sevmədiyin rəng hansıdır?":"Which color do you like the least?","Səhifə":"Page","Hansı səhifədə yazmaq xoşuna gəlir?":"Which kind of page do you like to write on?","Gül Dəri":"Rose Leather","Günlüyümdən bir səhifə":"A page from my diary","Çəhrayı dəri, ağ əl yazısı, əlfəcin lenti.":"Pink leather, white handwriting, bookmark ribbon.","Düşüncələr · Böyümə · Özümə dönüş":"Thoughts · Growth · Back to myself","Sakit Fikirlər":"Quiet Thoughts","Sakit fikirlər":"Quiet thoughts","Krem karton, xətt rəsmi, çobanyastığı.":"Cream cardboard, line art, chamomile.","Daxildə":"Inside","Qara parça, qızıl çələng.":"Black fabric, gold wreath.","Gündəlik Jurnal":"Daily Journal","Gündəlik jurnal":"Daily journal","Krem və çəhrayı dalğa, qızıl ulduzlar, elastik lent.":"Cream and pink wave, gold stars, elastic band.","daha yaxşı mən üçün":"for a better me","Əziz Günlük":"Dear Diary","Əziz günlük":"Dear diary","Tünd yaşılımtıl mavi parça, lent etiket, köhnə kağız.":"Dark teal fabric, ribbon label, old paper.","Çəhrayı Gündəlik":"Pink Diary","Gündəlik":"Diary","Yumşaq çəhrayı, tikişli, çiçəklər və bant.":"Soft pink, stitched, flowers and tape.","Gecə Ulduzları":"Night Stars","Gecə ulduzları":"Night stars","Tünd mavi dəri, qızıl ulduzlar.":"Navy leather, gold stars.","Meşə Yazıları":"Forest Writings","Meşə yazıları":"Forest writings","Tünd yaşıl parça, qızıl çələng.":"Dark green fabric, gold wreath.","Şərab Notları":"Wine Notes","Şərab notları":"Wine notes","Bordo dəri, çəhrayı qızıl çərçivə.":"Burgundy leather, rose gold frame.","Bənövşəyi məxmər, dalğa və elastik lent.":"Purple velvet, wave and elastic band.","Qızıl Çiçək":"Golden Flower","Qızıl çiçək":"Golden flower","Xardal parça, qəhvəyi xətt rəsmi.":"Mustard fabric, brown line art.","Mərcan Sahili":"Coral Coast","Mərcan sahili":"Coral coast","Mərcan dəri, açıq dalğa, əlfəcin.":"Coral leather, light wave, bookmark.","Nanə Çayı":"Mint Tea","Nanə çayı":"Mint tea","Yumşaq yaşıl karton, çəhrayı çiçəklər.":"Soft green cardboard, pink flowers.","Ay İşığı":"Moonlight","Ay işığı":"Moonlight","Gecə mavisi məxmər, gümüş ulduzlar.":"Midnight blue velvet, silver stars.","İnci":"Pearl","Fil sümüyü dəri, tikiş, çəhrayı qızıl çərçivə.":"Ivory leather, stitching, rose gold frame.","Qəhvə Vaxtı":"Coffee Time","Qəhvə vaxtı":"Coffee time","Qəhvəyi dəri, nöqtəli fon, krem lövhə.":"Brown leather, dotted background, cream plaque.","Qara və Qızıl":"Black and Gold","Qara və qızıl":"Black and gold","Qara dəri, qızıl çərçivə.":"Black leather, gold frame.","Bulud Notları":"Cloud Notes","Bulud notları":"Cloud notes","Açıq mavi karton, daha tünd dalğa.":"Light blue cardboard, darker wave.","Gilas":"Cherry","Qırmızı dəri, qızıl ürəklər, elastik lent.":"Red leather, gold hearts, elastic band.","Toz Gül":"Dusty Rose","Toz gül":"Dusty rose","Solğun gül parçası, çiçək fonu, lent etiket.":"Faded rose fabric, flower background, ribbon label.","Zeytun Budağı":"Olive Branch","Zeytun budağı":"Olive branch","Zeytun yaşılı parça, qızıl çələng.":"Olive green fabric, gold wreath.","Şirin Xəyallar":"Sweet Dreams","Şirin xəyallar":"Sweet dreams","Açıq çəhrayı, ulduz fonu, qızıl ürək.":"Light pink, star background, gold heart.","Dağ Səhəri":"Mountain Morning","Dağ səhəri":"Mountain morning","Boz-mavi parça, qum rəngli elastik lent.":"Gray-blue fabric, sand-colored elastic band.","Qızılgül":"Rose","Tünd gül məxməri, çiçək naxışı.":"Dark rose velvet, flower pattern.","Portağal Bağı":"Orange Grove","Portağal bağı":"Orange grove","Portağal dəri, çiçək fonu, elastik lent.":"Orange leather, flower background, elastic band.","Səhər Küləyi":"Morning Breeze","Səhər küləyi":"Morning breeze","Krem parça, nanə rəngli dalğa.":"Cream fabric, mint-colored wave.","Sirli Bağ":"Secret Garden","Sirli bağ":"Secret garden","Tünd bənövşəyi məxmər, qızıl xətt rəsmi.":"Deep purple velvet, gold line art.","Bloknot":"Notebook","Yüklənmiş dizayn.":"Imported design.","Faylda bloknot tapılmadı.":"No notebook found in the file.","Fayl oxunmadı. JSON formatını yoxla.":"Couldn't read the file. Check the JSON format.","Sevdiyin səhifə":"Your favorite page","Ulduz":"Star","Günəş":"Sun","Ay":"Moon","Bulud":"Cloud","Gül":"Rose","Yarpaq":"Leaf","Qəhvə":"Coffee","Kitab":"Book","Musiqi notu":"Music note","Kamera":"Camera","Kağız təyyarə":"Paper plane","Göy qurşağı":"Rainbow","Gülən üz":"Smiley face","Parıltı":"Sparkle","Ildırım":"Lightning","Şar":"Balloon","Hədiyyə":"Gift","Dondurma":"Ice cream","Kaktus":"Cactus","Məktub":"Letter","Yer nişanı":"Location pin","Çəhrayı lent":"Pink ribbon","Mavi lent":"Blue ribbon","Sarı lent":"Yellow ribbon","Adsız bloknot":"Untitled notebook","bloknot açılmadı":"notebook failed to open","Yazıların bu hesabda şəxsi saxlanılır. Başqa heç kim onları görə bilməz.":"Your writing is kept private in this account. No one else can see it.","Bu görünüşdə hesab bağlantısı yoxdur, ona görə günlük yalnız bu brauzerdə saxlanılır.":"This view has no account connection, so the diary is stored only in this browser.","Hesablar:":"Accounts:","Yenilə":"Update","Qeydiyyatdan keç":"Sign up","Daxil ol":"Log in","Hələ qeydiyyat yoxdur. Əvvəlcə qeydiyyatdan keç.":"No account yet. Sign up first.","Günlüyüm":"My Diary","Bu adla hesab tapılmadı. Yuxarıdakı hesablardan birini seç və ya qeydiyyatdan keç.":"No account found with this name. Pick one of the accounts above or sign up.","Şifrə düzgün deyil.":"Wrong password.","Adını yaz.":"Enter your name.","Şifrə ən azı 4 simvol olmalıdır.":"The password must be at least 4 characters.","Şifrələr eyni deyil.":"The passwords don't match.","Bu ad artıq götürülüb. Başqa ad seç.":"This name is already taken. Choose another.","Bulud saxlanması bu görünüşdə mümkün olmadı.":"Cloud storage wasn't possible in this view.","Alınmadı. Bir az sonra yenidən yoxla.":"Something went wrong. Try again in a moment.","Bloknotlar yüklənmədi":"Notebooks failed to load","E-poçt və ya giriş şifrəsi düzgün deyil.":"Incorrect email or login password.","E-poçt hələ təsdiqlənməyib. Poçtuna göndərilən linkə bas.":"Email not confirmed yet. Click the link we sent to your inbox.","Çox cəhd olundu. Bir az gözləyib yenidən yoxla.":"Too many attempts. Wait a moment and try again.","Giriş şifrəsi çox zəifdir. Daha uzun və fərqli şifrə seç.":"The login password is too weak. Choose a longer, more varied one.","İnternet bağlantısı yoxdur və ya Supabase əlçatan deyil.":"No internet connection, or Supabase is unreachable.","Supabase açarı səhv görünür. 00-supabase-ayar.js (SB_CFG) faylında URL və açarı yoxla.":"The Supabase key looks wrong. Check the URL and key in 00-supabase-ayar.js (SB_CFG).","Bu e-poçtla hesab artıq var. “Daxil ol” sekmesinə keç.":"An account with this email already exists. Switch to the “Log in” tab.","Supabase-də yeni qeydiyyat söndürülüb. Authentication → Sign In / Providers bölməsində aç.":"New sign-ups are disabled in Supabase. Enable them under Authentication → Sign In / Providers.","E-poçt ünvanı Supabase tərəfindən qəbul olunmadı. Düzgün ünvan yaz.":"Supabase didn't accept this email address. Enter a valid one.","Alınmadı":"Failed",". Bir az sonra yenidən yoxla.":". Try again in a moment.","Qeydlərin brauzerində şifrələnir, Supabase yalnız şifrəli məlumat saxlayır.":"Your notes are encrypted in your browser; Supabase only stores encrypted data.","Supabase kitabxanası yüklənmədi. İnternetə bax və səhifəni yenilə. Təhlükəsizlik üçün qeydlər başqa yerdə saxlanılmır.":"The Supabase library didn't load. Check your internet and reload. For safety, notes are not stored anywhere else.","Şifrələmə bu ünvanda işləmir. Tətbiqi https:// və ya http://localhost ünvanından aç.":"Encryption doesn't work at this address. Open the app from https:// or http://localhost.","E-poçt":"Email","Giriş şifrəsi":"Login password","Supabase hazır deyil. Səhifəni yenilə.":"Supabase isn't ready. Reload the page.","Düzgün e-poçt yaz.":"Enter a valid email.","Giriş şifrəsi ən azı 8 simvol olmalıdır.":"The login password must be at least 8 characters.","Poçtuna təsdiq linki göndərildi (spam qovluğuna da bax). Linkə basandan sonra daxil ol.":"A confirmation link was sent to your inbox (check spam too). Log in after clicking it.","Əvvəlcə yuxarıdakı xanaya e-poçtunu yaz.":"First enter your email in the field above.","Bu e-poçt qeydiyyatlıdırsa, şifrəni yeniləmək üçün link göndərildi. Qeyd şifrən dəyişmir.":"If this email is registered, a link to reset the password was sent. Your vault passphrase doesn't change.","Qeyd şifrəni yarat":"Create your vault passphrase","Günlüyün bu şifrə ilə şifrələnəcək. Bu, giriş şifrəndən ayrıdır və heç yerə göndərilmir.":"Your diary will be encrypted with this passphrase. It's separate from your login password and is never sent anywhere.","Qeyd şifrəsi (ən azı 10 simvol)":"Vault passphrase (at least 10 characters)","Şifrəni yarat":"Create passphrase","Qeydlərini aç":"Unlock your notes","Davam etmək üçün qeyd şifrəni yaz.":"Enter your vault passphrase to continue.","Qeyd şifrəsi":"Vault passphrase","Aç":"Unlock","Yeni giriş şifrəsi":"New login password","Giriş şifrəni yenilə. Qeyd şifrən və qeydlərin dəyişmir.":"Update your login password. Your vault passphrase and notes don't change.","Yeni giriş şifrəsi (ən azı 8 simvol)":"New login password (at least 8 characters)","Diqqət: qeyd şifrəsini unutsan, qeydlərini heç kim (mən də, Supabase də) bərpa edə bilməz. Onu təhlükəsiz yerdə yaz.":"Warning: if you forget the vault passphrase, no one (not me, not Supabase) can recover your notes. Write it down somewhere safe.","Şifrə ən azı 8 simvol olmalıdır.":"The password must be at least 8 characters.","Giriş şifrən yeniləndi.":"Your login password was updated.","Qeyd şifrəsi ən azı 10 simvol olmalıdır.":"The vault passphrase must be at least 10 characters.","Bu şifrə çox sadədir. Daha müxtəlif simvollar işlət.":"This passphrase is too simple. Use more varied characters.","Aşağıdakı xananı işarələ: şifrəni unutsan, qeydlər bərpa olunmur.":"Tick the box below: if you forget the passphrase, notes can't be recovered.","Qeyd şifrəsi düzgün deyil.":"Wrong vault passphrase.","İstifadəçi":"User","Verilənlər oxunmadı. Yenidən yoxla.":"Couldn't read the data. Try again.","Nəticəni göstər":"Show result","Növbəti":"Next","Cavablar saxlanmadı, amma şablonlar göstərilir.":"Answers weren't saved, but templates are shown.","Bunu seç":"Choose this","Lavanda":"Lavender","Cavab vermədiyin üçün hamısını göstəririk.":"You didn't answer, so we're showing everything.","Yalnız sənə uyğunları göstər":"Show only the ones that suit you","Zövqünü bir neçə sualla öyrənək, sənə uyğun bloknotlar birinci sırada görünsün.":"Let's learn your taste with a few questions, so notebooks that suit you show up first.","Sorğuya başla":"Start the quiz","Sonra":"Later","Hazır bloknotlar (sənə uyğunlar birinci)":"Ready-made notebooks (best matches first)","Hazır bloknotlar":"Ready-made notebooks","İlk bloknotunu yarat":"Create your first notebook","Səhifə sayını, rəngi və kağızı özün seç.":"Choose the page count, color and paper yourself.","Planlayıcı":"Planner","Bloknot silinsin?":"Delete this notebook?","Sil":"Delete","Bloknot silindi":"Notebook deleted","Silmək alınmadı":"Couldn't delete","Şaftalı":"Peach","Nanə":"Mint","Yasəmən":"Jasmine","Qum":"Sand","Dairə":"Circle","Kvadrat":"Square","Saat":"Clock","TARİX":"DATE","SÜTUN 1":"COLUMN 1","SÜTUN 2":"COLUMN 2","BAŞLIQ:":"TITLE:","YAZI":"TEXT","BAŞLIQ":"TITLE","GÜN 1":"DAY 1","Ç.A":"TUE","ÇƏR":"WED","CÜM":"FRI","ŞƏN":"SAT","BAZ":"SUN","SİYAHI":"LIST","CƏDVƏL":"TABLE","AD":"NAME","QEYD":"NOTE","MƏQSƏDLƏR":"GOALS","İŞLƏR":"TASKS","HƏFTƏ:":"WEEK:","YER":"PLACE","MƏNİM PLANLAYICIM":"MY PLANNER","Bazar ertəsi":"Monday","Çərşənbə axşamı":"Tuesday","Çərşənbə":"Wednesday","Cümə axşamı":"Thursday","Başlıq sətri (tarix və s.)":"Header row (date etc.)","Yazılar (hər sətir bir xana, ən çox 4)":"Entries (one cell per line, max 4)","Sətirlər / siyahı":"Rows / list","Başlıq (boş qala bilər)":"Title (can be empty)","Sətir sayı":"Number of rows","Sətir hündürlüyü (mm)":"Row height (mm)","İşarə":"Marker","Boz zolaqlı":"Gray striped","Başlama saatı":"Start time","Saat addımı":"Time step","30 dəqiqə":"30 minutes","1 saat":"1 hour","Cədvəl":"Table","Başlıq":"Title","Sətir və sütun sayı":"Rows and columns","Sütunlar (hər sətir bir sütun; eni yazmaq üçün \"ad:22\")":"Columns (one per line; write \"name:22\" to set the width)","İki sütunlu siyahı":"Two-column list","Sol başlıq":"Left title","Sağ başlıq":"Right title","Tək sətir (həftə, fokus)":"Single row (week, focus)","Yazı":"Text","Görünüş":"Appearance","Rəngli zolaq":"Colored stripe","Yazılı xətlər (Harada, Büdcə…)":"Labeled lines (Where, Budget…)","Yazılar (hər sətir bir xətt)":"Labels (one per line)","Sətir aralığı (mm)":"Line spacing (mm)","Böyük başlıq":"Large title","Günlər üçün xanalar":"Boxes for days","Xana adları. Tarix xanası istəmirsənsə, sətrin əvvəlinə - qoy":"Box names. If you don't want a date box, put a - at the start of the line","Yanaşı xana sayı":"Boxes per row","Hər xanada sətir":"Lines per box","Aylıq təqvim":"Monthly calendar","Həftənin günləri (hər sətir bir gün)":"Weekdays (one per line)","Həftə sayı":"Number of weeks","Xana hündürlüyü (mm)":"Box height (mm)","Gündəlik planlayıcı":"Daily planner","Prioritetlər, görəcək işlər, saatlıq plan və zənglər.":"Priorities, to-dos, hourly plan and calls.","HƏFTƏNİN GÜNÜ":"DAY OF THE WEEK","ƏSAS PRİORİTETLƏR":"TOP PRIORITIES","GÖRƏCƏK İŞLƏR":"TO-DO","ZƏNG VƏ E-POÇT":"CALLS AND EMAIL","GÖRÜŞLƏR VƏ SAATLIQ PLAN":"MEETINGS AND HOURLY PLAN","QEYDLƏR":"NOTES","Həftəlik planlayıcı":"Weekly planner","Məqsədlər, görəcək işlər, vərdiş izləyicisi və 7 günün xanaları.":"Goals, to-dos, a habit tracker and boxes for the 7 days.","HƏFTƏNİN FOKUSU:":"FOCUS OF THE WEEK:","HƏFTƏLİK MƏQSƏDLƏR":"WEEKLY GOALS","VƏRDİŞ İZLƏYİCİSİ":"HABIT TRACKER","Cümə":"Friday","Şənbə":"Saturday","Bazar":"Sunday","-Qeydlər":"-Notes","Sevgililər üçün":"For couples","Görüş planı, ortaq arzu siyahısı, xüsusi günlər, hədiyyə fikirləri.":"Date plans, a shared wish list, special days, gift ideas.","Bizim planlayıcımız":"Our planner","BİZİM PLANLAYICIMIZ":"OUR PLANNER","GÖRÜŞ TARİXİ":"DATE NIGHT","HARADA":"WHERE","NƏ EDƏCƏYİK":"WHAT WE'LL DO","BÜDCƏ":"BUDGET","ORTAQ ARZU SİYAHIMIZ":"OUR SHARED WISH LIST","XÜSUSİ GÜNLƏRİMİZ":"OUR SPECIAL DAYS","SƏNƏ DEMƏK İSTƏDİKLƏRİM":"THINGS I WANT TO TELL YOU","HƏDİYYƏ FİKİRLƏRİ":"GIFT IDEAS","BİRGƏ XATİRƏLƏRİMİZ":"OUR MEMORIES TOGETHER","Yeni doğulmuş körpə":"Newborn baby","Qidalanma və yuxu cədvəli, ata-ananın görəcək işləri, həkim və peyvənd qeydləri.":"Feeding and sleep log, parents' to-dos, doctor and vaccination notes.","Körpə gündəliyi":"Baby diary","ÇƏKİ / BOY":"WEIGHT / HEIGHT","QIDALANMA":"FEEDING","YUXU":"SLEEP","BEZ VƏ SƏHHƏT":"DIAPERS AND HEALTH","ETMƏLİ OLANLAR":"TO DO","HƏKİM VƏ PEYVƏND":"DOCTOR AND VACCINES","HƏKİMƏ SUALLARIM":"QUESTIONS FOR THE DOCTOR","Aylıq planlayıcı":"Monthly planner","Təqvim xanaları, aylıq məqsədlər və vacib tarixlər.":"Calendar boxes, monthly goals and important dates.","AY":"MONTH","AYIN MƏQSƏDLƏRİ":"MONTHLY GOALS","VACİB TARİXLƏR":"IMPORTANT DATES","Mənim":"My","Özün hazırladığın planlayıcı.":"A planner you made yourself.","Planlayıcı şablonları":"Planner templates","bloknotlardan ayrıdır":"separate from notebooks","Özün yarat":"Build your own","Boş vərəqdən başla, istədiyin blokları əlavə et.":"Start from a blank sheet and add any blocks you like.","Mənim planlayıcım":"My planner","Yeni planlayıcı":"New planner","Planlayıcını yarat":"Create planner","Planlayıcını düzəlt":"Edit planner","Dəyişiklikləri saxla":"Save changes","Səhifədə yer qalmayıb.":"There's no room left on the page.","Sətir":"Row","Sütun":"Column","sığır.":"fit.","Seçildi. Birləşdirmək üçün \"Birləşdir\", birləşmiş xananı bölmək üçün \"Ayır\" düyməsini bas.":"Selected. Press \"Merge\" to merge, or \"Split\" to split a merged cell.","İndi son xananı seç.":"Now pick the last cell.","Səhifədə birləşdirmək istədiyin ilk xanaya, sonra son xanaya toxun.":"Tap the first cell you want to merge on the page, then the last cell.","Birləşdir":"Merge","Ayır":"Split","Ləğv et":"Cancel","Bağla":"Close","↑ Yuxarı":"↑ Up","↓ Aşağı":"↓ Down","Bloku sil":"Delete block","Sütun azalt":"Remove column","Sütun əlavə et":"Add column","Azalt":"Decrease","Sətir azalt":"Remove row","Artır":"Increase","Sətir əlavə et":"Add row","Düzəlt":"Edit","Sol":"Left","Sağ":"Right","Blok əlavə et":"Add block","səhifə ·":"pages ·","(mənim)":"(mine)","Boş (özüm yaradacam)":"Blank (I'll build my own)","SÜTUN":"COLUMN","Bir səhifədə ən çox 14 blok ola bilər.":"A page can hold at most 14 blocks.","Səhifədə yer qalmayıb. Əvvəlcə bir blokdan sətir azalt.":"No room left on the page. Remove a row from a block first.","Səhifə dolub. Sətir sayını və ya hündürlüyünü azalt.":"The page is full. Reduce the number or height of rows.","Planlayıcı yeniləndi. Əvvəlki yazılar yerində qalıb.":"Planner updated. Your earlier writing stayed in place.","Yaddaşa yazmaq 15 saniyədən çox çəkdi":"Saving took more than 15 seconds","Planlayıcı hazırdır. Xanaya iki dəfə toxunub yaz.":"Your planner is ready. Double-tap a cell to write.","Saxlanmadı (":"Not saved (","naməlum xəta":"unknown error","). Yenidən yoxla.":"). Try again.","Səhifə dolub. Sətir sayını azalt.":"The page is full. Reduce the number of rows.","Ən çox 20 şablon saxlamaq olar. Birini sil.":"You can save at most 20 templates. Delete one.","Şablon saxlanıldı. Rəfdə \"Planlayıcı şablonları\"nda görünəcək.":"Template saved. It will appear under \"Planner templates\" on the shelf.","Şablon saxlanmadı.":"Template wasn't saved.","Şablon silinsin?":"Delete this template?","Şablon silindi":"Template deleted","Öz rəngini seç":"Pick your own color","Elastik lent":"Elastic band","Əlfəcin":"Bookmark","Tikiş":"Stitching","məs: düşüncələr · xatirələr":"e.g. thoughts · memories","Alt yazı":"Subtitle","Əsas rəng":"Main color","Aksent rəng (dalğa, lent, bant, çiçəklər)":"Accent color (wave, ribbon, tape, flowers)","Yazı rəngi":"Text color","Yazı şrifti":"Font","Naxış və rəsm":"Patterns and drawings","Etiket":"Label","Əlavələr":"Extras","Asma bəzək":"Hanging charm","Fon naxışı":"Background pattern","Səhifə sayı 8 ilə 400 arasında olmalıdır.":"The page count must be between 8 and 400.","Bloknot yaradıla bilmədi (":"Couldn't create the notebook (","Video bu cihazda tapılmadı. Başqa cihazda çəkilibsə, orada açıla bilər.":"The video wasn't found on this device. If it was recorded on another device, it can be opened there.","Video oynadılmadı.":"The video couldn't be played.","Bu brauzer və ya səhifə kamera qeydini dəstəkləmir. Aşağıdakı düymə ilə video seç.":"This browser or page doesn't support camera recording. Choose a video with the button below.","Kamera açılır…":"Opening camera…","Hazırsan, qırmızı düyməyə bas.":"When you're ready, press the red button.","Mikrofon tapılmadı, video səssiz çəkiləcək. Qırmızı düyməyə bas.":"No microphone found; the video will be silent. Press the red button.","Kameraya icazə verilmədi. Ünvan sətrindəki kamera işarəsindən icazə ver və ya aşağıdakı düymə ilə video seç.":"Camera permission wasn't granted. Allow it from the camera icon in the address bar, or choose a video with the button below.","Kamera açılmadı. Aşağıdakı düymə ilə video seç.":"The camera didn't open. Choose a video with the button below.","Qeyd başlamadı.":"Recording didn't start.","Qeyd gedir… 0:00":"Recording… 0:00","Qeyd gedir…":"Recording…","Çox qısa oldu. Yenidən çək.":"Too short. Record again.","Video 20 MB-dan böyük oldu. Daha qısa çək.":"The video is over 20 MB. Record a shorter one.","Bax və bəyənsən \"Bloknota əlavə et\" düyməsinə bas.":"Take a look, and if you like it, press \"Add to notebook\".","Əvvəlcə səhifənin yüklənməsini gözlə.":"Wait for the page to finish loading first.","Video saxlanmadı. Yaddaş dolu ola bilər.":"The video wasn't saved. Storage may be full.","Video hazırdı, amma səhifə dəyişdi. Yenidən əlavə et.":"The video was ready, but the page changed. Add it again.","Əlavə olundu. Video yalnız bu cihazda saxlanılıb, başqa cihazda görünməyə bilər.":"Added. The video is stored only on this device and may not show on other devices.","Video əlavə olundu. Üzərinə toxunub oxut.":"Video added. Tap it to play.","Yalnız video faylı seç.":"Choose a video file only.","Fayl 20 MB-dan böyükdür. Daha qısa video seç.":"The file is larger than 20 MB. Choose a shorter video.","Hazırlanır…":"Preparing…","Video çox uzundur (60 saniyəyə qədər seç).":"The video is too long (choose up to 60 seconds).","Video oxunmadı. Başqa fayl seç.":"The video couldn't be read. Choose another file.","Əvvəlcə Spotify linkini əlavə et.":"Add a Spotify link first.","pleyer açılmadı":"player failed to open","Mahnı bu səhifədə çalınmadı. Spotify-da açılır.":"The song couldn't play on this page. Opening in Spotify.","Mahnı adı":"Song title","Hazırdır: ad, ifaçı və qapaq gəldi.":"Done: title, artist and cover were fetched.","Ad və qapaq gəldi. İfaçını avtomatik tapa bilmədim, özün yaz.":"Title and cover were fetched. I couldn't find the artist automatically; type it yourself.","Qapaq avtomatik gətirilmədi. \"Qapaq şəkli\" düyməsi ilə özün yükləyə bilərsən.":"The cover wasn't fetched automatically. You can upload it yourself with the \"Cover image\" button.","Sürüşdür":"Drag","Ölçünü dəyiş":"Resize","Videonu oxut":"Play video","Mətn qutusu":"Text box","İfaçı":"Artist","Çal / dayandır":"Play / stop","VƏRDİŞ":"HABIT","B.E":"MON","C.A":"THU","ƏLDƏ":"DONE","MƏQ.":"GOAL","SAAT":"TIME","NÖV":"TYPE","MİQDAR":"AMOUNT","BAŞLADI":"STARTED","BİTDİ":"ENDED","GÜN":"DAY","HADİSƏ":"EVENT","B. E":"MON","VƏRDİŞ:49,B.E:7,Ç.A:7,ÇƏR:7,C.A:7,CÜM:7,ŞƏN:7,BAZ:7,ƏLDƏ:12.5,MƏQ.:13.5":"HABIT:49,MON:7,TUE:7,WED:7,THU:7,FRI:7,SAT:7,SUN:7,DONE:12.5,GOAL:13.5","GÜN:74,TARİX:50":"DAY:74,DATE:50","QİDALANMA":"FEEDING","SAAT:22,NÖV:44,MİQDAR:26,QEYD:32":"TIME:22,TYPE:44,AMOUNT:26,NOTE:32","BAŞLADI:28,BİTDİ:28,QEYD:68":"STARTED:28,ENDED:28,NOTE:68","TARİX:34,QEYD:90":"DATE:34,NOTE:90","TARİX:30,HADİSƏ:94":"DATE:30,EVENT:94","Spotify linki yoxdur":"No Spotify link","Çal / dayandır:":"Play / stop:","mahnı":"song","Səhifə limiti dolub.":"Page limit reached.","Boş səhifə. İstədiyin yerə iki dəfə toxun və birbaşa yaz (Word kimi). Stiker, şəkil və musiqini yuxarıdan əlavə et.":"Empty page. Double-tap anywhere and type directly (like Word). Add stickers, pictures and music from above.","Gizli səhifə":"Hidden page","Bu səhifə PIN ilə qorunur.":"This page is protected by a PIN.","PIN daxil et":"Enter PIN","Səhifə yüklənmədi.":"The page didn't load.","Yenidən yoxla":"Try again","Bu, birinci vərəqdir.":"This is the first sheet.","Bu, son vərəqdir. Yeni səhifə üçün “Səhifə əlavə et” düyməsinə bas.":"This is the last sheet. Press “Add page” for a new one.","PIN təyin et":"Set PIN","Bu səhifə PIN ilə qorunur":"This page is protected by a PIN","Bu səhifəni PIN ilə gizlət":"Hide this page with a PIN","Bu brauzer və ya səhifə PIN şifrələməsini dəstəkləmir.":"This browser or page doesn't support PIN encryption.","PIN ilə qorunur":"Protected by PIN","Bu səhifə şifrələnəcək. Bloknotu növbəti dəfə açanda PIN istəyəcək. PIN-i unutsan, səhifəni bərpa etmək mümkün olmayacaq.":"This page will be encrypted. The PIN will be asked the next time you open the notebook. If you forget the PIN, the page can't be recovered.","Bu səhifə PIN ilə qorunur və hazırda açıqdır. Bloknotu yenidən açanda PIN istəyəcək.":"This page is protected by a PIN and is currently unlocked. The PIN will be asked when you reopen the notebook.","4–8 rəqəm":"4–8 digits","PIN 4–8 rəqəmdən ibarət olmalıdır.":"The PIN must be 4–8 digits.","İki PIN eyni deyil.":"The two PINs don't match.","Səhifə hələ yüklənməyib.":"The page hasn't loaded yet.","PIN təyin olundu, amma saxlamaq alınmadı. “Yadda saxla” düyməsini bas.":"PIN set, but saving failed. Press “Save”.","PIN təyin olundu. Bloknotu yenidən açanda bu səhifə gizli olacaq.":"PIN set. This page will be hidden when you reopen the notebook.","PIN təyin edilmədi.":"The PIN wasn't set.","PIN yaz.":"Enter the PIN.","PIN səhvdir.":"Wrong PIN.","Səhifə açıldı.":"Page unlocked.","Açmaq alınmadı.":"Couldn't unlock.","Kilidləmək alınmadı.":"Couldn't lock.","Əvvəlcə dəyişiklik saxlanılmalıdır.":"Save your changes first.","Səhifə kilidləndi.":"Page locked.","PIN silindi. Səhifə artıq gizli deyil.":"PIN removed. The page is no longer hidden.","Axtarılır…":"Searching…","şəbəkə":"network","Heç nə tapılmadı. İngiliscə yazmağa çalış (məs: heart, cat).":"Nothing found. Try typing in English (e.g. heart, cat).","Axtarış alınmadı (":"Search failed (","). Əgər Claude səhifəsindəsənsə, xarici sorğular bloklanıb: gunluk-standalone.html faylını aç.":"). If you're on the Claude page, external requests are blocked: open the gunluk-standalone.html file.","Stiker əlavə olunmadı. İnternet bağlantısını yoxla.":"The sticker wasn't added. Check your internet connection.","ünvan":"address","ölçü":"size","yüklənmədi":"failed to load","Yüklənir…":"Loading…","Heç nə tapılmadı. İngiliscə yazmağa çalış (məs: cat, pizza).":"Nothing found. Try typing in English (e.g. cat, pizza).","Əsas (ilkin stikerlər)":"Main (original stickers)","Hərəkətli (animasiyalı) Noto stikerləri.":"Animated Noto stickers.","Hərəkətsiz stikerlər: ilkin stikerlərimiz və Noto stikerlərinin düz (animasiyasız) halı.":"Static stickers: our original stickers and the flat (non-animated) Noto stickers.","Əvvəlcə yazı qutusunun içinə toxun.":"Tap inside a text box first.","Yalnız PNG, JPG, GIF və ya WebP seç.":"Choose only PNG, JPG, GIF or WebP.","Fayl 20 MB-dan böyükdür.":"The file is larger than 20 MB.","Təxminən":"About","KB-a qədər GIF seç.":"KB. Choose a smaller GIF.","Daha kiçik şəkil seç.":"Choose a smaller image.","Şəkil hazırdı, amma səhifə dəyişdi. Yenidən əlavə et.":"The image was ready, but the page changed. Add it again.","Stiker əlavə olundu.":"Sticker added.","Əlavə olundu. Meme yazısı üçün aşağıdakı sahələrdən istifadə et.":"Added. Use the fields below for meme text.","Bu format dəstəklənmir. PNG, JPG, GIF və ya WebP seç.":"This format isn't supported. Choose PNG, JPG, GIF or WebP.","Şəkil yaddaşı doludur.":"Image storage is full.","Çox tez-tez yükləyirsən, bir az gözlə.":"You're uploading too often; wait a moment.","Şəkil yüklənmədi.":"The image didn't upload.","Spotify-da mahnının Paylaş menyusundan linki kopyalayıb bura yapışdır.":"Copy the link from the song's Share menu in Spotify and paste it here.","Avtomatik rəng":"Automatic color","Fonsuz":"No background","Şəkil oxunmadı. PNG, JPG və ya WebP seç.":"The image couldn't be read. Choose PNG, JPG or WebP.","Link qəbul olundu. Ad, ifaçı və qapaq axtarılır…":"Link accepted. Looking for title, artist and cover…","Yalnız open.spotify.com linki işləyir. Spotify-da mahnının Paylaş, sonra Linki kopyala bölməsindən götür.":"Only open.spotify.com links work. In Spotify, use the song's Share, then Copy link.","Saxlanılır…":"Saving…","Əlavə olunmadı. Yenidən yoxla.":"Not added. Try again.","Dəyişiklik var":"Unsaved changes","Saxlamaq alınmadı. “Yadda saxla” ilə yenidən yoxla.":"Couldn't save. Try again with “Save”.","Saxlamaq alınmadı, ona görə bloknot açıq qaldı.":"Couldn't save, so the notebook stayed open.","Pinlə asılmış":"Pinned up","Lentlə yapışdırılmış":"Taped on","Ağ haşiyə":"White border","Qara çərçivə":"Black frame","Qızıl çərçivə":"Gold frame","Taxta çərçivə":"Wooden frame","Poçt markası":"Postage stamp","Çərçivəsiz":"No frame","Qutunu işarələ":"Mark the box","Geri qaytarılacaq cızıq yoxdur.":"Nothing left to undo.","Doldurmaq üçün bağlı fiqurun və ya çevrənin içinə bas.":"Tap inside a closed shape or outline to fill it.","Avto: ağ vərəqdə qara, qara vərəqdə ağ":"Auto: black on light paper, white on dark paper","Avto rəng":"Auto color","Dolgu yoxdur":"No fill","Başqa cihazdakı dəyişikliklər yükləndi.":"Changes from another device were loaded.","Bu səhifə başqa cihazda da dəyişdirilib. Saxlasan, o dəyişikliyin üstünə yazılacaq.":"This page was also changed on another device. If you save, it will overwrite that change.","Başqa cihazda əlavə olunanlar da saxlandı.":"Things added on another device were saved too.","Əvvəlcə yuxarıdan hesabı seç və ya adını yaz, sonra bu düyməyə bas.":"First pick the account above or type its name, then press this button.","Giriş məlumatı yenilənsin?":"Reset login details?","İndi yeni ad və şifrə yarada bilərsən":"You can now create a new name and password","Hər şey artıq saxlanılıb.":"Everything is already saved.","Emoji seç":"Pick an emoji","Emoji axtar: ürək, pişik, pizza…":"Search emoji: heart, cat, pizza…","Giriş və ya qeydiyyat":"Log in or sign up","Səhifə sayı":"Page count","Önbaxış":"Preview","Bloknotun adı":"Notebook name","Alətlər":"Tools","Paint kimi sərbəst çək":"Draw freely like Paint","Şrift":"Font","Kiçilt":"Smaller","Şrift ölçüsü":"Font size","Böyüt":"Larger","Sətir aralığını azalt":"Decrease line spacing","Sətir aralığı (şrift ölçüsünün neçə qatı)":"Line spacing (multiple of font size)","Şrift ölçüsünün neçə qatı":"Multiple of font size","Sətir aralığını artır":"Increase line spacing","Vərəqin xəttinə uyğun avtomatik aralıq":"Automatic spacing matched to the ruled lines","Yazının içinə emoji qoy":"Insert an emoji into the text","Maili":"Italic","Altdan xətt":"Underline","Sola":"Align left","Ortaya":"Center","Sağa":"Align right","Sola fırlat":"Rotate left","Sağa fırlat":"Rotate right","Yuxarı yazı":"Superscript","Aşağı yazı":"Subscript","Polaroid yazısı":"Polaroid caption","Polaroid alt yazısı":"Polaroid sub-caption","Düz xətt (Shift: düz bucaq)":"Straight line (Shift: right angle)","Düzbucaqlı (Shift: kvadrat)":"Rectangle (Shift: square)","Ellips (Shift: dairə)":"Ellipse (Shift: circle)","Bağlı fiqurun içinə basıb rənglə doldur":"Tap inside a closed shape to fill it with color","Dolgu rəngi":"Fill color","Öz rəngin":"Your own color","Qalınlıq":"Thickness","Mahnının Spotify linki":"Spotify link of the song","Spotify linki":"Spotify link","Zolağın rəngi":"Stripe color","Surətini çıxar":"Duplicate","Stiker axtar: ürək, pişik, gül, kofe…":"Search stickers: heart, cat, flower, coffee…","Stiker axtar":"Search stickers","Stiker növü":"Sticker type","Stiker bölmələri":"Sticker sections","Əvvəlki səhifə (Home)":"Previous page (Home)","Əvvəlki səhifə":"Previous page","Səhifə nömrəsi":"Page number","Növbəti səhifə (End)":"Next page (End)","Növbəti səhifə":"Next page","Səhifə tipi":"Page type","Kağızın rəngi":"Paper color","Qutuya basanda tik (✓) qoyulsun":"Put a tick (✓) when a box is tapped","Qutuya basanda xaç (✕) qoyulsun":"Put a cross (✕) when a box is tapped","Səhifə çevrilmə səsi":"Page-turn sound","Qələm yazı səsi":"Pen writing sound","PIN təkrar":"Repeat PIN","təkrar":"repeat","Video qeyd":"Video note","Heç nə tapılmadı. İngiliscə yaz (məs: cat).":"Nothing found. Type in English (e.g. cat).","Öz bloknotunu yarat, səhifəsini seç və istədiyin yerə istədiyin kimi yaz.":"Create your own notebook, choose its pages and write anywhere, however you like.","Qeydiyyat":"Sign up","Ad":"Name","Şifrə":"Password","Şifrəni təkrarla":"Repeat password","Giriş şifrəmi unutdum":"I forgot my login password","Giriş işləmir? Ad və şifrəni yenidən yarat":"Login not working? Recreate name and password","Xatirələr və düşüncələr":"Memories and thoughts","Hər yeni səhifə yeni bir başlanğıcdır.":"Every new page is a new beginning.","— Şəxsi günlük":"— A personal diary","Başa düşürəm: bu şifrəni unutsam, qeydlərim heç kim tərəfindən bərpa edilə bilməz.":"I understand: if I forget this passphrase, nobody can recover my notes.","Davam et":"Continue","Çıxış":"Log out","Geri":"Back","Keç":"Skip","Rəf":"Shelf","Bütün dizaynlara bax":"Browse all designs","Sorğunu yenidən keç":"Retake the quiz","Sənə uyğun bloknotlar":"Notebooks for you","Heç biri olmadı, özüm yaradacam":"None of these, I'll create my own","Bloknotlarım":"My notebooks","Yeni bloknot":"New notebook","Zövq sorğusu":"Taste quiz","Düzəltmək istədiyin yerin üstünə apar: ✎ düyməsi ilə adı, sətir sayını və ölçüsünü dəyiş, + və − ilə sətir əlavə et və ya sil, zibil qutusu ilə bütün bloku sil. Cədvəldə xanaları birləşdirə bilərsən.":"Hover over the part you want to edit: use ✎ to change its name, row count and size, + and − to add or remove rows, and the trash can to delete the whole block. In a table you can merge cells.","↶ Silinən bloku geri qaytar":"↶ Restore the deleted block","Başlanğıc şablonu":"Starting template","Vurğu rəngi":"Accent color","Planlayıcıdakı xanaya iki dəfə toxunsan, mətn qutusu həmin xananın ölçüsündə açılır.":"If you double-tap a cell in the planner, a text box opens at that cell's size.","Şablon kimi saxla":"Save as template","səhifə (8 ilə 400 arası)":"pages (between 8 and 400)","Hazır üz qabığı dizaynları":"Ready-made cover designs","JSON faylından bloknotlar yüklə":"Load notebooks from a JSON file","Üz qabığını özün hazırla":"Design the cover yourself","Səhifə tipi (A5, 148 × 210 mm)":"Page type (A5, 148 × 210 mm)","Bloknotu yarat":"Create notebook","Yadda saxla":"Save","Mətn":"Text","Tarix":"Date","Stiker":"Sticker","Şəkil / GIF / Meme":"Image / GIF / Meme","Çək":"Draw","Musiqi":"Music","Ölçü (pt)":"Size (pt)","Sətir aralığı":"Line spacing","Avto":"Auto","Rəng":"Color","Fon":"Background","Fırlat":"Rotate","Meme yazısı":"Meme text","Alət":"Tool","Qələm":"Pen","Xətt":"Line","Düzbucaqlı":"Rectangle","Ellips":"Ellipse","Doldur":"Fill","Pozan":"Eraser","Dolgu":"Fill","Bitir":"Done","Qapaq şəkli":"Cover image","Zolaq rəngi":"Stripe color","Axtar":"Search","Animasiyalı":"Animated","Animasiyasız":"Static","Daha çox göstər":"Show more","Stikerlər: Google Noto Emoji (CC BY 4.0). “Axtar” düyməsi Iconify-dən əlavə düz emojilər gətirir.":"Stickers: Google Noto Emoji (CC BY 4.0). The “Search” button fetches extra flat emoji from Iconify.","Stikerlər açıq mənbələrdəndir (Iconify: OpenMoji, Fluent Emoji, Noto, Twemoji). Bəzilərinin lisenziyası paylaşanda mənbənin göstərilməsini tələb edir.":"Stickers come from open sources (Iconify: OpenMoji, Fluent Emoji, Noto, Twemoji). Some licenses require crediting the source when you share.","Səhifə əlavə et":"Add page","Kağız":"Paper","Qutu işarəsi":"Box marker","Klaviaturada":"On the keyboard","düyməsi: kitab uzaqlaşır, iki səhifə yanaşı görünür və vərəq çevrilir.":"key: the book zooms out, two pages show side by side and the sheet turns.","əvvəlki vərəqə qaytarır. Touchpadda iki barmaqla yana sürüşdür və ya səhifəni barmaqla/siçanla sürüşdür: vərəq hərəkətinin ardınca çevrilir. Bir səhifəyə yaxınlaşmaq üçün həmin səhifəyə toxun.":"goes back to the previous sheet. Swipe sideways with two fingers on a touchpad, or drag the page with a finger/mouse: the sheet turns as you move. Tap a page to zoom in on it.","Təsdiq et":"Confirm","İndi kilidlə":"Lock now","PIN-i sil":"Remove PIN","Dairəvi video: ən çox 60 saniyə.":"Round video: up to 60 seconds.","■ Dayandır":"■ Stop","Bloknota əlavə et":"Add to notebook","Yenidən çək":"Record again","Fayldan seç / telefon kamerası":"Choose a file / phone camera","Üzlər":"Faces","İnsanlar və əllər":"People and hands","Heyvanlar və təbiət":"Animals and nature","Yeməklər":"Food","Fəaliyyətlər":"Activities","Səyahət və hava":"Travel and weather","Əşyalar":"Objects","Simvollar":"Symbols","SAKIT":"QUIET","FIKIRLƏR":"THOUGHTS","DAXILDƏ":"INSIDE","GÜNDƏLIK":"DAILY","JURNAL":"JOURNAL","ƏZIZ GÜNLÜK":"DEAR DIARY","GECƏ":"NIGHT","ULDUZLARI":"STARS","MEŞƏ":"FOREST","YAZILARI":"WRITINGS","QIZIL ÇIÇƏK":"GOLDEN FLOWER","AY IŞIĞI":"MOONLIGHT","ZEYTUN":"OLIVE","BUDAĞI":"BRANCH","Şirin":"Sweet","xəyallar":"dreams","DAĞ SƏHƏRI":"MOUNTAIN MORNING","PORTAĞAL":"ORANGE","BAĞI":"GROVE","SƏHƏR":"MORNING","KÜLƏYI":"BREEZE","SIRLI BAĞ":"SECRET GARDEN","Yalnız toxunduğun hissəni silir":"Erases only the part you touch","Fiquru sil":"Delete shape","Toxunduğun cızığı və ya fiquru bütövlükdə silir":"Deletes the whole stroke or shape you touch","Bu bloknotda axtar…":"Search this notebook…","Əvvəlki nəticə":"Previous result","Növbəti nəticə":"Next result","Bloknotda axtar (Ctrl+F)":"Search notebook (Ctrl+F)","səhifədə tapıldı":"pages found","Nəticə yoxdur":"No results","gizli səhifə axtarışa daxil deyil":"hidden pages not searched","Diqqət:":"Warning:","Bu qeyd şifrəsi unudulsa, heç kim (o cümlədən biz) yazılarını qaytara bilməz. Onu təhlükəsiz yerdə saxla.":"If this vault passphrase is forgotten, nobody (including us) can recover your writing. Keep it somewhere safe.","Google ilə davam et":"Continue with Google","Apple ilə davam et":"Continue with Apple","və ya":"or","İstifadəçi adı":"Username","məs: nezrin":"e.g. maria","Məni xatırla":"Remember me","Şifrəni göstər":"Show password","Şifrəni gizlət":"Hide password","Şifrənin gücü:":"Password strength:","Zəif":"Weak","Orta":"Medium","Güclü":"Strong","✓ Şifrələr üst-üstə düşür":"✓ Passwords match","Şifrələr eyni deyil":"Passwords do not match","Məxfilik siyasəti":"Privacy policy","İstifadə şərtləri":"Terms of use","İstifadəçi adı 3–24 simvol olmalıdır (hərf, rəqəm, nöqtə, _ və -).":"Username must be 3–24 characters (letters, digits, dot, _ and -).","Bu giriş üsulu Supabase-də hələ aktiv edilməyib.":"This sign-in method is not enabled in Supabase yet.","Qeydiyyatdan keçməklə":"By signing up you agree to the","və":"and the","ilə razılaşırsan.":".","Passkey ilə daxil ol":"Sign in with Passkey","Bu cihaz üçün Passkey əlavə et":"Add a Passkey for this device","Bu brauzer və ya Supabase kitabxanası Passkey-i dəstəkləmir.":"This browser or the Supabase library doesn't support Passkeys.","Bu brauzer Passkey-i dəstəkləmir.":"This browser doesn't support Passkeys.","Passkey əlavə olundu. Növbəti dəfə “Passkey ilə daxil ol” düyməsini işlədə bilərsən. Qeyd şifrən yenə də lazım olacaq.":"Passkey added. Next time you can use “Sign in with Passkey”. You will still need your vault passphrase.","Passkey Supabase-də hələ aktiv edilməyib (Authentication → Passkeys).":"Passkey isn't enabled in Supabase yet (Authentication → Passkeys).","Passkey ləğv edildi.":"Passkey was cancelled.","Səs qeydi":"Voice note","Ən çox 3 dəqiqə. Səs bu cihazda saxlanılır.":"Up to 3 minutes. The audio is stored on this device.","● Yaz":"● Record","Yenidən yaz":"Record again","Fayldan seç":"Choose a file","Səsi oxut":"Play audio","Bu brauzer və ya səhifə səs yazmağı dəstəkləmir. Aşağıdakı düymə ilə səs faylı seç.":"This browser or page doesn't support audio recording. Choose an audio file with the button below.","Mikrofon açılır…":"Opening microphone…","Mikrofona icazə verilmədi. Ünvan sətrindəki mikrofon işarəsindən icazə ver və ya aşağıdakı düymə ilə səs faylı seç.":"Microphone permission wasn't granted. Allow it from the microphone icon in the address bar, or choose an audio file with the button below.","Mikrofon açılmadı. Aşağıdakı düymə ilə səs faylı seç.":"The microphone didn't open. Choose an audio file with the button below.","Çox qısa oldu. Yenidən yaz.":"Too short. Record again.","Səs 20 MB-dan böyük oldu. Daha qısa yaz.":"The audio is over 20 MB. Record a shorter one.","Dinlə və bəyənsən \"Bloknota əlavə et\" düyməsinə bas.":"Listen, and if you like it, press \"Add to notebook\".","Səs saxlanmadı. Yaddaş dolu ola bilər.":"The audio wasn't saved. Storage may be full.","Səs hazır idi, amma səhifə dəyişdi. Yenidən əlavə et.":"The audio was ready, but the page changed. Add it again.","Əlavə olundu. Səs yalnız bu cihazda saxlanılıb, başqa cihazda görünməyə bilər.":"Added. The audio is stored only on this device and may not show on other devices.","Səs əlavə olundu. Üzərinə toxunub dinlə.":"Audio added. Tap it to listen.","Yalnız səs faylı seç.":"Choose an audio file only.","Fayl 20 MB-dan böyükdür. Daha qısa səs seç.":"The file is larger than 20 MB. Choose a shorter audio.","Səs çox uzundur (10 dəqiqəyə qədər seç).":"The audio is too long (choose up to 10 minutes).","Səs oxunmadı. Başqa fayl seç.":"The audio couldn't be read. Choose another file.","Səs bu cihazda tapılmadı. Başqa cihazda yazılıbsa, orada açıla bilər.":"The audio wasn't found on this device. If it was recorded on another device, it can be opened there.","Səs oynadılmadı.":"The audio couldn't be played.","Parça, dalğa naxışı.":"Cloth, wave pattern.","Səhər Çayı":"Morning Tea","Dəri, çərçivə.":"Leather, frame.","Qızıl Payız":"Golden Autumn","Dəniz Küləyi":"Sea Breeze","Dəri, sadə üz qabığı.":"Leather, plain cover.","Çiyələk":"Strawberry","Mat karton, çiçək naxışı.":"Matte card, floral pattern.","Qar Çiçəyi":"Snowdrop","Məxmər, ulduzlar.":"Velvet, stars.","Gecə Yarısı":"Midnight","Məxmər, çərçivə.":"Velvet, frame.","Zümrüd":"Emerald","Qəhvə Fincanı":"Coffee Cup","Dəri, çiçək naxışı.":"Leather, floral pattern.","Nar Ağacı":"Pomegranate Tree","Lavanda Tarlası":"Lavender Field","Dəri, dalğa naxışı.":"Leather, wave pattern.","Gün Batımı":"Sunset","Mat karton, dalğa naxışı.":"Matte card, wave pattern.","Pambıq Buludu":"Cotton Cloud","Parça, çələng.":"Cloth, wreath.","Meşə Cığırı":"Forest Trail","Qara Mərmər":"Black Marble","Şirin Arzular":"Sweet Wishes","Parça, çiçək naxışı.":"Cloth, floral pattern.","Mərcan Bağı":"Coral Garden","Parça, sadə üz qabığı.":"Cloth, plain cover.","Tünd Mavi":"Deep Blue","Mat karton, xətt rəsmi.":"Matte card, line art.","Parça, vintage naxış.":"Cloth, vintage pattern.","Vintage Məktub":"Vintage Letter","Ay Toz":"Moon Dust","Portağal Çiçəyi":"Orange Blossom","Sakit Göl":"Quiet Lake","Gül Qurusu":"Dried Rose","Zeytun Yaşılı":"Olive Green","Pudra":"Powder","Məxmər, xətt rəsmi.":"Velvet, line art.","Bordo Gecə":"Burgundy Night","Yaz Meyvəsi":"Summer Fruit","Dağ Zirvəsi":"Mountain Peak","yeni gün":"new day","Şəfəq":"Dawn","Məxmər, çiçək naxışı.":"Velvet, floral pattern.","Qızılgül Bağı":"Rose Garden","Buzlu Nanə":"Icy Mint","Qəhvəyi Dəri":"Brown Leather","Bənövşə":"Violet","İncilər":"Pearls","Məxmər, dalğa naxışı.":"Velvet, wave pattern.","Okean Dərinliyi":"Ocean Depths","Mat karton, sadə üz qabığı.":"Matte card, plain cover.","Ağ Dəftər":"White Notebook","Gilas Çiçəyi":"Cherry Blossom","Çöl Gülü":"Desert Rose","Dəri, çələng.":"Leather, wreath.","Qara Qızıl":"Black Gold","Dəniz Qabığı":"Seashell","Məxmər, sadə üz qabığı.":"Velvet, plain cover.","Fısıltı":"Whisper","Qış Gecəsi":"Winter Night","Kitab Qurdu":"Bookworm","Alma Bağı":"Apple Orchard","Səma":"Sky","Dəri, xətt rəsmi.":"Leather, line art.","Qızıl Saat":"Golden Hour","Sirli Meşə":"Mystic Forest","Günəbaxan":"Sunflower"};
+const PAT_EN = {"{} bloknot əlavə olundu.":"{1} notebook(s) added.","Bütün {} dizayna bax":"Browse all {1} designs","Aç: {}":"Open: {1}","{} səhifə · {} · {}":"{1} pages · {2} · {3}","\"{}\" və içindəki bütün yazılar həmişəlik silinəcək.":"\"{1}\" and everything written in it will be deleted forever.","Sətir hündürlüyü {} mm və səhifədə qalan yerə görə bu blokda ən çox {} sətir ola bilər.":"With a row height of {1} mm and the space left on the page, this block can have at most {2} rows.","Səhifənin eni 127 mm-dir, hər sütuna ən azı {} mm lazımdır, ona görə ən çox {} sütun ola bilər.":"The page is 127 mm wide and each column needs at least {1} mm, so there can be at most {2} columns.","{} artır":"{1} over","Bu sətir hündürlüyünə görə maksimum {} sətir":"At this row height, a maximum of {1} rows",", {} sütun (eninə görə)":", {1} columns (by width)","Xanaları birləşdir{}":"Merge cells{1}","＋ {} səhifəyə blok əlavə et…":"＋ Add a block to page {1}…","dolub, {} mm artıqdır":"full, {1} mm over","Sol səhifə: {} · Sağ səhifə: {}":"Left page: {1} · Right page: {2}","A5 · {}hər vərəqdə iki səhifə":"A5 · {1}two pages per sheet","{} səhifə":"{1} pages","\"{}\" şablonu silinəcək. Onunla yaradılmış planlayıcılar qalacaq.":"The template \"{1}\" will be deleted. Planners made with it will remain.","Dizayn: {}. İstədiyin hər şeyi dəyişə bilərsən.":"Design: {1}. You can change anything you like.","Rəng {}":"Color {1}","A5 · 148 × 210 mm · {} səhifə · {}":"A5 · 148 × 210 mm · {1} pages · {2}","transform {}s cubic-bezier(.2,.75,.3,1)":"transform {1}s cubic-bezier(.2,.75,.3,1)","{}-ci səhifəni açmaq üçün PIN-i yaz.":"Enter the PIN to open page {1}.","Fayl bu görünüşdə çox böyükdür. {}":"The file is too large in this view. {1}","Mətn rəngi {}":"Text color {1}","Saxlanıldı · {}:{}":"Saved · {1}:{2}","Pin rəngi: {}":"Pin color: {1}","\"{}\" hesabının adı və şifrəsi yenidən yaradılacaq. Bloknotları və yazıları qalacaq.":"The name and password of the account \"{1}\" will be recreated. Its notebooks and writing will stay.","Sual {} / {}":"Question {1} / {2}","Salam, {}":"Hello, {1}","Qutu fonu {}":"Box background {1}","{}% dolu":"{1}% full"};
+
+/* ---------- dil: Azərbaycan (mənbə) ↔ English ----------
+   Kodda bütün mətnlər Azərbaycan dilindədir. İngilis rejimində səhifədəki mətn və
+   title/placeholder/aria-label kimi atributlar lüğətə (00c-dil-en.js) görə dəyişdirilir;
+   AZ-yə qayıdanda orijinallar bərpa olunur (yenidən yükləmə lazım deyil, giriş açıq qalır). */
+let LANG = 'az';
+try { if (localStorage.getItem('gunluk_lang') === 'en') LANG = 'en'; } catch (e) {}
+const LOC = () => (LANG === 'en' ? 'en' : 'az');
+const I18N_ATTRS = ['title', 'aria-label', 'placeholder', 'alt', 'data-tip', 'label'];
+const I18N_SKIP = /^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/;
+const I18N_NORM = (s) => String(s).replace(/\s+/g, ' ').trim();
+const I18N_LOW = {}, I18N_PAT = [];
+let I18N_FRAG = null;
+const I18N_CACHE = new Map();
+(function () {
+  Object.keys(DICT_EN).forEach(k => { I18N_LOW[k.toLocaleLowerCase('az')] = DICT_EN[k]; });
+  const esc1 = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  Object.keys(PAT_EN).sort((a, b) => b.length - a.length).forEach(k => {
+    const re = new RegExp('^' + k.split('{}').map(esc1).join('(.+?)') + '$', 's');
+    I18N_PAT.push({re, to: PAT_EN[k]});
+  });
+  const fr = Object.keys(DICT_EN).filter(k => k.length >= 8 && /[a-zəıöüçşğ]/i.test(k)).sort((a, b) => b.length - a.length).map(esc1);
+  I18N_FRAG = fr.length ? new RegExp(fr.join('|'), 'g') : null;
+})();
+function i18nCase(src, v) {
+  const up = src.toLocaleUpperCase('az'), lo = src.toLocaleLowerCase('az');
+  if (src === up && src !== lo) return v.toUpperCase();
+  if (src[0] !== src[0].toLocaleLowerCase('az')) return v.charAt(0).toUpperCase() + v.slice(1);
+  return v.charAt(0).toLowerCase() + v.slice(1);
+}
+function i18nCore(s) {
+  if (Object.prototype.hasOwnProperty.call(DICT_EN, s)) return DICT_EN[s];
+  const l = s.toLocaleLowerCase('az');
+  if (Object.prototype.hasOwnProperty.call(I18N_LOW, l)) return i18nCase(s, I18N_LOW[l]);
+  for (const p of I18N_PAT) {
+    const m = s.match(p.re);
+    if (m) return p.to.replace(/\{(\d+)\}/g, (_, i) => trx(m[+i] == null ? '' : m[+i]));
+  }
+  if (I18N_FRAG && s.length > 10) { const r = s.replace(I18N_FRAG, (x) => DICT_EN[x] || x); if (r !== s) return r; }
+  return s;
+}
+/* mətni cari dilə çevir (AZ-da olduğu kimi qaytarır) */
+function trx(s) {
+  if (LANG !== 'en' || s == null) return s;
+  const str = String(s);
+  const lead = (str.match(/^\s*/) || [''])[0], trail = (str.match(/\s*$/) || [''])[0];
+  const core = I18N_NORM(str);
+  if (!core) return str;
+  let r = I18N_CACHE.get(core);
+  if (r === undefined) { r = i18nCore(core); if (I18N_CACHE.size > 4000) I18N_CACHE.clear(); I18N_CACHE.set(core, r); }
+  return r === core ? str : lead + r + trail;
+}
+const I18N_TXT = new WeakMap();
+function i18nText(n) {
+  const p = n.parentNode; if (!p || (p.nodeType === 1 && I18N_SKIP.test(p.nodeName))) return;
+  const rec = I18N_TXT.get(n), cur = n.data;
+  if (rec && cur === rec.en) return;
+  const en = trx(cur);
+  if (en !== cur) { I18N_TXT.set(n, {az: cur, en}); n.data = en; } else I18N_TXT.delete(n);
+}
+function i18nAttrs(el) {
+  if (!el.getAttribute) return;
+  for (const a of I18N_ATTRS) {
+    if (!el.hasAttribute(a)) continue;
+    const cur = el.getAttribute(a), rec = el.__tr && el.__tr[a];
+    if (rec && cur === rec.en) continue;
+    const en = trx(cur);
+    if (en !== cur) { (el.__tr = el.__tr || {})[a] = {az: cur, en}; el.setAttribute(a, en); } else if (rec) delete el.__tr[a];
+  }
+}
+function i18nWalk(root) {
+  if (!root) return;
+  if (root.nodeType === 3) { i18nText(root); return; }
+  if (root.nodeType !== 1 || I18N_SKIP.test(root.nodeName)) return;
+  i18nAttrs(root);
+  const w = document.createTreeWalker(root, 5 /* element|text */, {
+    acceptNode: (n) => (n.nodeType === 1 && I18N_SKIP.test(n.nodeName) ? 2 : 1)
+  });
+  let n; while ((n = w.nextNode())) { if (n.nodeType === 3) i18nText(n); else i18nAttrs(n); }
+}
+function i18nRestore(root) {
+  const w = document.createTreeWalker(root, 5);
+  let n; while ((n = w.nextNode())) {
+    if (n.nodeType === 3) { const r = I18N_TXT.get(n); if (r && n.data === r.en) n.data = r.az; I18N_TXT.delete(n); }
+    else if (n.__tr) { for (const a in n.__tr) { if (n.getAttribute(a) === n.__tr[a].en) n.setAttribute(a, n.__tr[a].az); } n.__tr = null; }
+  }
+}
+const I18N_MO = new MutationObserver((list) => {
+  if (LANG !== 'en') return;
+  for (const m of list) {
+    if (m.type === 'childList') m.addedNodes.forEach(i18nWalk);
+    else if (m.type === 'characterData') i18nText(m.target);
+    else if (m.type === 'attributes') i18nAttrs(m.target);
+  }
+});
+function i18nStart() {
+  I18N_MO.observe(document.documentElement, {childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: I18N_ATTRS});
+}
+function setLang(l) {
+  l = l === 'en' ? 'en' : 'az';
+  LANG = l; I18N_CACHE.clear();
+  try { localStorage.setItem('gunluk_lang', l); } catch (e) {}
+  document.documentElement.lang = l;
+  if (l === 'en') { i18nWalk(document.body); document.title = trx(i18nTitleAz); }
+  else { i18nRestore(document.documentElement); document.title = i18nTitleAz; }
+  document.querySelectorAll('#lang-sw button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+  window.dispatchEvent(new Event('langchange'));
+}
+const i18nTitleAz = document.title || 'Günlüyüm';
+function langWire() {
+  const sw = document.getElementById('lang-sw'); if (!sw) return;
+  sw.addEventListener('click', (e) => { const b = e.target.closest('button[data-lang]'); if (b) setLang(b.dataset.lang); });
+  i18nStart();
+  document.documentElement.lang = LANG;
+  document.querySelectorAll('#lang-sw button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
+  if (LANG === 'en') { i18nWalk(document.body); document.title = trx(i18nTitleAz); }
+}
 
 /* ===== 01-esas.js =====
    Əsas köməkçilər ($, esc, clamp, uid), tarix, şriftlər, kağız rəngləri və səhifə tipləri.
@@ -1036,8 +1291,13 @@ const REL = 148 / 210; /* page width / height */
 
 const MONTHS = ['yanvar','fevral','mart','aprel','may','iyun','iyul','avqust','sentyabr','oktyabr','noyabr','dekabr'];
 const DAYS = ['bazar','bazar ertəsi','çərşənbə axşamı','çərşənbə','cümə axşamı','cümə','şənbə'];
-const dateText = (d = new Date()) => `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}, ${DAYS[d.getDay()]}`;
-const shortDate = (t) => { const d = new Date(t); return `${d.getDate()} ${MONTHS[d.getMonth()]}`; };
+const MONTHS_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DAYS_EN = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+/* tarix cari dilə görə yazılır (AZ: "23 dekabr 2026, çərşənbə"; EN: "December 23, 2026, Wednesday") */
+const dateText = (d = new Date()) => (typeof LANG !== 'undefined' && LANG === 'en')
+  ? `${MONTHS_EN[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}, ${DAYS_EN[d.getDay()]}`
+  : `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}, ${DAYS[d.getDay()]}`;
+const shortDate = (t) => { const d = new Date(t); return (typeof LANG !== 'undefined' && LANG === 'en') ? `${MONTHS_EN[d.getMonth()].slice(0, 3)} ${d.getDate()}` : `${d.getDate()} ${MONTHS[d.getMonth()]}`; };
 
 const FONTS = [
   {name:'Caveat', label:'Caveat (əl yazısı)', stack:"'Caveat',cursive"},
@@ -1122,10 +1382,11 @@ function legacyCover(color, style) {
 /* başlığı sığdır: sözləri sətirlərə böl, lazım olsa şrifti kiçilt */
 let _cvctx = null;
 function fitTitle(text, f, maxW, maxLines, maxSize, minSize, subMode) {
+  text = trx(text); /* tərcümə uzun ola bilər: sətir bölgüsü tərcümə olunmuş mətnə görə hesablanır */
   _cvctx = _cvctx || document.createElement('canvas').getContext('2d');
   const css = subMode ? f.subCss : f.css, w = subMode ? f.subW : f.w, ls = subMode ? f.subLs : f.ls, st = subMode ? f.subStyle : '';
   const caps = subMode ? false : f.caps;
-  const t = (caps ? String(text).toLocaleUpperCase('az') : String(text)).trim().replace(/\s+/g, ' ');
+  const t = (caps ? String(text).toLocaleUpperCase(LOC()) : String(text)).trim().replace(/\s+/g, ' ');
   const words = t.split(' ');
   const mk = (size) => (s) => { _cvctx.font = `${st} ${w} ${size}px ${css}`; return _cvctx.measureText(s).width + ls * size * Math.max(0, [...s].length - 1); };
   const wrap = (meas) => { const lines = []; let cur = ''; for (const x of words) { const tt = cur ? cur + ' ' + x : x; if (!cur || meas(tt) <= maxW) cur = tt; else { lines.push(cur); cur = x; } } if (cur) lines.push(cur); return lines; };
@@ -1499,6 +1760,62 @@ function recommend(a, all) {
   return all ? list : list.slice(0, 6);
 }
 
+/* ===== 03b-elave-dizaynlar.js =====
+   Əlavə hazır bloknot dizaynları (bloknotlar.json faylından). 03-hazir-melumat.js-dən sonra yüklənir və TEMPLATES siyahısına qoşulur. ===== */
+/* eslint-disable */
+TEMPLATES.push(
+  {"id": "x01", "name": "Səhər Çayı", "title": "Səhər Çayı", "family": "white", "for": ALL, "type": "lined", "tint": "ivory", "pages": 144, "blurb": "Parça, dalğa naxışı.", "cover": {"mat": "cloth", "color": "#F6EFE4", "accent": "#BFD6C6", "foil": "brown", "font": "serif", "art": "wave", "ribbon": true}},
+  {"id": "x02", "name": "Qızıl Payız", "title": "Qızıl Payız", "family": "orange", "for": ALL, "type": "lined", "tint": "ivory", "pages": 96, "blurb": "Dəri, çərçivə.", "cover": {"mat": "leather", "color": "#B5651D", "accent": "#E8C27A", "foil": "white", "font": "caps", "art": "frame", "ribbon": true, "stitch": true}},
+  {"id": "x03", "name": "Dəniz Küləyi", "title": "Dəniz Küləyi", "family": "blue", "for": ALL, "type": "dots", "tint": "white", "pages": 96, "blurb": "Parça, dalğa naxışı.", "cover": {"mat": "cloth", "color": "#2F5D7C", "accent": "#E6D3A3", "foil": "gold", "font": "serif", "art": "wave", "band": true}},
+  {"id": "x04", "name": "Çiyələk", "title": "Çiyələk", "family": "pink", "for": ALL, "type": "lined", "tint": "white", "pages": 144, "blurb": "Dəri, sadə üz qabığı.", "cover": {"mat": "leather", "color": "#E58CA5", "accent": "#F7C6D2", "foil": "white", "font": "script", "art": "none", "band": true, "pattern": "hearts"}},
+  {"id": "x05", "name": "Qar Çiçəyi", "title": "Qar Çiçəyi", "family": "white", "for": ALL, "type": "blank", "tint": "white", "pages": 96, "blurb": "Mat karton, çiçək naxışı.", "cover": {"mat": "matte", "color": "#EEF3F8", "accent": "#9DB9D6", "foil": "ink", "font": "script", "art": "florals"}},
+  {"id": "x06", "name": "Gecə Yarısı", "title": "Gecə Yarısı", "family": "black", "for": ALL, "type": "dots", "tint": "black", "pages": 96, "blurb": "Məxmər, ulduzlar.", "cover": {"mat": "velvet", "color": "#141B34", "accent": "#B5BDC8", "foil": "silver", "font": "caps", "art": "stars", "ribbon": true}},
+  {"id": "x07", "name": "Zümrüd", "title": "Zümrüd", "family": "green", "for": ALL, "type": "lined", "tint": "ivory", "pages": 144, "blurb": "Məxmər, çərçivə.", "cover": {"mat": "velvet", "color": "#1E5A4A", "accent": "#C9A03A", "foil": "gold", "font": "bold", "art": "frame", "ribbon": true}},
+  {"id": "x08", "name": "Qəhvə Fincanı", "title": "Qəhvə Fincanı", "family": "brown", "for": ALL, "type": "lined", "tint": "ivory", "pages": 96, "blurb": "Dəri, sadə üz qabığı.", "cover": {"mat": "leather", "color": "#5B3A29", "accent": "#E3CBA8", "foil": "gold", "font": "type", "art": "none", "label": "plate", "ribbon": true}},
+  {"id": "x09", "name": "Nar Ağacı", "title": "Nar Ağacı", "family": "red", "for": ALL, "type": "blank", "tint": "ivory", "pages": 96, "blurb": "Dəri, çiçək naxışı.", "cover": {"mat": "leather", "color": "#8E1B2F", "accent": "#E6A0B5", "foil": "gold", "font": "serif", "art": "florals", "ribbon": true, "stitch": true}},
+  {"id": "x10", "name": "Lavanda Tarlası", "title": "Lavanda Tarlası", "family": "purple", "for": ALL, "type": "lined", "tint": "white", "pages": 144, "blurb": "Mat karton, çiçək naxışı.", "cover": {"mat": "matte", "color": "#CFC2E6", "accent": "#8E7CC3", "foil": "ink", "font": "script", "art": "florals"}},
+  {"id": "x11", "name": "Gün Batımı", "title": "Gün Batımı", "family": "pink", "for": ALL, "type": "lined", "tint": "ivory", "pages": 96, "blurb": "Dəri, dalğa naxışı.", "cover": {"mat": "leather", "color": "#E27D69", "accent": "#F4B9A8", "foil": "white", "font": "hand", "art": "wave", "ribbon": true}},
+  {"id": "x12", "name": "Pambıq Buludu", "title": "Pambıq Buludu", "family": "white", "for": ALL, "type": "grid", "tint": "white", "pages": 96, "blurb": "Mat karton, dalğa naxışı.", "cover": {"mat": "matte", "color": "#F3F1EC", "accent": "#C8D6E5", "foil": "brown", "font": "hand", "art": "wave"}},
+  {"id": "x13", "name": "Meşə Cığırı", "title": "Meşə Cığırı", "family": "green", "for": ALL, "type": "lined", "tint": "ivory", "pages": 144, "blurb": "Parça, çələng.", "cover": {"mat": "cloth", "color": "#3F5B3A", "accent": "#D9C28A", "foil": "gold", "font": "serif", "art": "wreath"}},
+  {"id": "x14", "name": "Qara Mərmər", "title": "Qara Mərmər", "family": "black", "for": ALL, "type": "lined", "tint": "white", "pages": 96, "blurb": "Dəri, çərçivə.", "cover": {"mat": "leather", "color": "#17181B", "accent": "#D0D3D8", "foil": "silver", "font": "caps", "art": "frame", "ribbon": true}},
+  {"id": "x15", "name": "Şirin Arzular", "title": "Şirin Arzular", "family": "white", "for": ALL, "type": "dots", "tint": "white", "pages": 96, "blurb": "Dəri, sadə üz qabığı.", "cover": {"mat": "leather", "color": "#F7D6DE", "accent": "#EFA7BA", "foil": "gold", "font": "script", "art": "none", "pattern": "stars", "charm": "heart", "stitch": true}},
+  {"id": "x16", "name": "Mərcan Bağı", "title": "Mərcan Bağı", "family": "pink", "for": ALL, "type": "blank", "tint": "white", "pages": 144, "blurb": "Parça, çiçək naxışı.", "cover": {"mat": "cloth", "color": "#EE8F7C", "accent": "#F7CFC3", "foil": "white", "font": "script", "art": "florals", "band": true}},
+  {"id": "x17", "name": "Tünd Mavi", "title": "Tünd Mavi", "family": "blue", "for": ALL, "type": "lined", "tint": "white", "pages": 96, "blurb": "Parça, sadə üz qabığı.", "cover": {"mat": "cloth", "color": "#1D2F5C", "accent": "#E6BEC3", "foil": "rose", "font": "serif", "art": "none", "band": true, "ribbon": true}},
+  {"id": "x18", "name": "Çobanyastığı", "title": "Çobanyastığı", "family": "white", "for": ALL, "type": "blank", "tint": "ivory", "pages": 96, "blurb": "Mat karton, xətt rəsmi.", "cover": {"mat": "matte", "color": "#F7F1E3", "accent": "#E9C9A8", "foil": "brown", "font": "serif", "art": "lineart", "charm": "daisy"}},
+  {"id": "x19", "name": "Vintage Məktub", "title": "Vintage Məktub", "family": "white", "for": ALL, "type": "lined", "tint": "ivory", "pages": 144, "blurb": "Parça, vintage naxış.", "cover": {"mat": "cloth", "color": "#6E7F73", "accent": "#EBD9C4", "foil": "ink", "font": "type", "art": "vintage", "label": "tape"}},
+  {"id": "x20", "name": "Ay Toz", "title": "Ay Toz", "family": "purple", "for": ALL, "type": "dots", "tint": "black", "pages": 96, "blurb": "Məxmər, ulduzlar.", "cover": {"mat": "velvet", "color": "#3B2F5C", "accent": "#D6C8F0", "foil": "silver", "font": "script", "art": "stars", "ribbon": true}},
+  {"id": "x21", "name": "Portağal Çiçəyi", "title": "Portağal Çiçəyi", "family": "orange", "for": ALL, "type": "grid", "tint": "white", "pages": 96, "blurb": "Dəri, sadə üz qabığı.", "cover": {"mat": "leather", "color": "#E4893A", "accent": "#F6C58F", "foil": "white", "font": "bold", "art": "none", "pattern": "daisy", "band": true}},
+  {"id": "x22", "name": "Sakit Göl", "title": "Sakit Göl", "family": "blue", "for": ALL, "type": "lined", "tint": "blue", "pages": 144, "blurb": "Mat karton, dalğa naxışı.", "cover": {"mat": "matte", "color": "#BFD7E3", "accent": "#7FA6BD", "foil": "ink", "font": "hand", "art": "wave"}},
+  {"id": "x23", "name": "Gül Qurusu", "title": "Gül Qurusu", "family": "pink", "for": ALL, "type": "lined", "tint": "ivory", "pages": 96, "blurb": "Parça, sadə üz qabığı.", "cover": {"mat": "cloth", "color": "#B98A9B", "accent": "#EBD3CF", "foil": "ink", "font": "type", "art": "none", "pattern": "daisy", "label": "tape"}},
+  {"id": "x24", "name": "Zeytun Yaşılı", "title": "Zeytun Yaşılı", "family": "yellow", "for": ALL, "type": "lined", "tint": "white", "pages": 96, "blurb": "Parça, çələng.", "cover": {"mat": "cloth", "color": "#6B6F3A", "accent": "#D9C28A", "foil": "white", "font": "caps", "art": "wreath"}},
+  {"id": "x25", "name": "Pudra", "title": "Pudra", "family": "white", "for": ALL, "type": "blank", "tint": "ivory", "pages": 144, "blurb": "Dəri, çərçivə.", "cover": {"mat": "leather", "color": "#F0DAD2", "accent": "#E2B9B2", "foil": "brown", "font": "script", "art": "frame", "stitch": true, "band": true}},
+  {"id": "x26", "name": "Bordo Gecə", "title": "Bordo Gecə", "family": "pink", "for": ALL, "type": "lined", "tint": "ivory", "pages": 96, "blurb": "Məxmər, xətt rəsmi.", "cover": {"mat": "velvet", "color": "#4A1626", "accent": "#CB8A7D", "foil": "gold", "font": "caps", "art": "lineart", "ribbon": true}},
+  {"id": "x27", "name": "Yaz Meyvəsi", "title": "Yaz Meyvəsi", "family": "orange", "for": ALL, "type": "grid", "tint": "white", "pages": 96, "blurb": "Dəri, sadə üz qabığı.", "cover": {"mat": "leather", "color": "#F2B84B", "accent": "#F7D98F", "foil": "brown", "font": "hand", "art": "none", "pattern": "hearts", "band": true}},
+  {"id": "x28", "name": "Dağ Zirvəsi", "title": "Dağ Zirvəsi", "family": "blue", "for": ALL, "type": "grid", "tint": "grey", "pages": 144, "blurb": "Parça, sadə üz qabığı.", "cover": {"mat": "cloth", "color": "#5E7388", "accent": "#E2C9A6", "foil": "white", "font": "caps", "art": "none", "band": true}},
+  {"id": "x29", "name": "Şəfəq", "title": "Şəfəq", "family": "white", "for": ALL, "type": "lined", "tint": "ivory", "pages": 96, "blurb": "Dəri, dalğa naxışı.", "cover": {"mat": "leather", "color": "#F3E7DD", "accent": "#E2B9B2", "foil": "gold", "font": "serif", "art": "wave", "band": true, "ribbon": true, "sub": "yeni gün"}},
+  {"id": "x30", "name": "Qızılgül Bağı", "title": "Qızılgül Bağı", "family": "pink", "for": ALL, "type": "blank", "tint": "ivory", "pages": 96, "blurb": "Məxmər, çiçək naxışı.", "cover": {"mat": "velvet", "color": "#8B2F4E", "accent": "#E6A0B5", "foil": "gold", "font": "script", "art": "florals", "ribbon": true}},
+  {"id": "x31", "name": "Buzlu Nanə", "title": "Buzlu Nanə", "family": "green", "for": ALL, "type": "lined", "tint": "white", "pages": 144, "blurb": "Mat karton, çiçək naxışı.", "cover": {"mat": "matte", "color": "#CDE8DC", "accent": "#9DB8A0", "foil": "brown", "font": "script", "art": "florals"}},
+  {"id": "x32", "name": "Qəhvəyi Dəri", "title": "Qəhvəyi Dəri", "family": "brown", "for": ALL, "type": "lined", "tint": "ivory", "pages": 96, "blurb": "Dəri, sadə üz qabığı.", "cover": {"mat": "leather", "color": "#6A4632", "accent": "#C9A03A", "foil": "white", "font": "serif", "art": "none", "stitch": true, "ribbon": true}},
+  {"id": "x33", "name": "Bənövşə", "title": "Bənövşə", "family": "purple", "for": ALL, "type": "dots", "tint": "white", "pages": 96, "blurb": "Parça, sadə üz qabığı.", "cover": {"mat": "cloth", "color": "#7C66B0", "accent": "#D6C8F0", "foil": "white", "font": "hand", "art": "none", "pattern": "dots", "band": true}},
+  {"id": "x34", "name": "İncilər", "title": "İncilər", "family": "white", "for": ALL, "type": "blank", "tint": "ivory", "pages": 144, "blurb": "Dəri, çərçivə.", "cover": {"mat": "leather", "color": "#F2EBDD", "accent": "#E9C6C0", "foil": "rose", "font": "script", "art": "frame", "stitch": true, "band": true}},
+  {"id": "x35", "name": "Okean Dərinliyi", "title": "Okean Dərinliyi", "family": "blue", "for": ALL, "type": "dots", "tint": "blue", "pages": 96, "blurb": "Məxmər, dalğa naxışı.", "cover": {"mat": "velvet", "color": "#10304A", "accent": "#7FB2D9", "foil": "silver", "font": "serif", "art": "wave", "ribbon": true}},
+  {"id": "x36", "name": "Ağ Dəftər", "title": "Ağ Dəftər", "family": "white", "for": ALL, "type": "blank", "tint": "white", "pages": 96, "blurb": "Mat karton, sadə üz qabığı.", "cover": {"mat": "matte", "color": "#FFFFFF", "accent": "#D8DCE3", "foil": "ink", "font": "hand", "art": "none"}},
+  {"id": "x37", "name": "Gilas Çiçəyi", "title": "Gilas Çiçəyi", "family": "pink", "for": ALL, "type": "lined", "tint": "white", "pages": 144, "blurb": "Dəri, çiçək naxışı.", "cover": {"mat": "leather", "color": "#F4C9D4", "accent": "#F0A5BA", "foil": "brown", "font": "script", "art": "florals", "charm": "bow", "band": true, "stitch": true}},
+  {"id": "x38", "name": "Çöl Gülü", "title": "Çöl Gülü", "family": "yellow", "for": ALL, "type": "lined", "tint": "ivory", "pages": 96, "blurb": "Parça, çiçək naxışı.", "cover": {"mat": "cloth", "color": "#E8D9B5", "accent": "#B58A3C", "foil": "brown", "font": "hand", "art": "florals"}},
+  {"id": "x39", "name": "Qara Qızıl", "title": "Qara Qızıl", "family": "black", "for": ALL, "type": "lined", "tint": "white", "pages": 96, "blurb": "Dəri, çələng.", "cover": {"mat": "leather", "color": "#1A1A1D", "accent": "#C9A03A", "foil": "gold", "font": "caps", "art": "wreath", "ribbon": true}},
+  {"id": "x40", "name": "Dəniz Qabığı", "title": "Dəniz Qabığı", "family": "pink", "for": ALL, "type": "lined", "tint": "ivory", "pages": 144, "blurb": "Parça, dalğa naxışı.", "cover": {"mat": "cloth", "color": "#EFD9CF", "accent": "#9BC4CF", "foil": "brown", "font": "serif", "art": "wave", "label": "tape"}},
+  {"id": "x41", "name": "Fısıltı", "title": "Fısıltı", "family": "purple", "for": ALL, "type": "dots", "tint": "white", "pages": 96, "blurb": "Məxmər, sadə üz qabığı.", "cover": {"mat": "velvet", "color": "#6E5A7C", "accent": "#E6D3E8", "foil": "white", "font": "script", "art": "none", "pattern": "stars", "ribbon": true}},
+  {"id": "x42", "name": "Şaftalı", "title": "Şaftalı", "family": "pink", "for": ALL, "type": "blank", "tint": "ivory", "pages": 96, "blurb": "Dəri, sadə üz qabığı.", "cover": {"mat": "leather", "color": "#F7B79A", "accent": "#FADBC9", "foil": "brown", "font": "script", "art": "none", "pattern": "daisy", "band": true}},
+  {"id": "x43", "name": "Qış Gecəsi", "title": "Qış Gecəsi", "family": "blue", "for": ALL, "type": "grid", "tint": "black", "pages": 144, "blurb": "Məxmər, ulduzlar.", "cover": {"mat": "velvet", "color": "#1C2A3A", "accent": "#E6EEF5", "foil": "silver", "font": "caps", "art": "stars", "ribbon": true}},
+  {"id": "x44", "name": "Kitab Qurdu", "title": "Kitab Qurdu", "family": "red", "for": ALL, "type": "lined", "tint": "ivory", "pages": 96, "blurb": "Parça, sadə üz qabığı.", "cover": {"mat": "cloth", "color": "#7A3B2E", "accent": "#E3CBA8", "foil": "ink", "font": "type", "art": "none", "label": "plate", "ribbon": true}},
+  {"id": "x45", "name": "Yasəmən", "title": "Yasəmən", "family": "white", "for": ALL, "type": "blank", "tint": "white", "pages": 96, "blurb": "Mat karton, çiçək naxışı.", "cover": {"mat": "matte", "color": "#E9E1F2", "accent": "#B7A6D6", "foil": "ink", "font": "script", "art": "florals", "charm": "daisy"}},
+  {"id": "x46", "name": "Alma Bağı", "title": "Alma Bağı", "family": "red", "for": ALL, "type": "lined", "tint": "ivory", "pages": 144, "blurb": "Dəri, sadə üz qabığı.", "cover": {"mat": "leather", "color": "#9E2A2B", "accent": "#E7B3AA", "foil": "white", "font": "hand", "art": "none", "pattern": "hearts", "band": true}},
+  {"id": "x47", "name": "Səma", "title": "Səma", "family": "blue", "for": ALL, "type": "dots", "tint": "blue", "pages": 96, "blurb": "Mat karton, dalğa naxışı.", "cover": {"mat": "matte", "color": "#A9CFEA", "accent": "#F2F6FA", "foil": "white", "font": "hand", "art": "wave"}},
+  {"id": "x48", "name": "Qızıl Saat", "title": "Qızıl Saat", "family": "yellow", "for": ALL, "type": "blank", "tint": "ivory", "pages": 96, "blurb": "Dəri, xətt rəsmi.", "cover": {"mat": "leather", "color": "#D9A63B", "accent": "#8A5A2B", "foil": "brown", "font": "serif", "art": "lineart", "stitch": true}},
+  {"id": "x49", "name": "Sirli Meşə", "title": "Sirli Meşə", "family": "green", "for": ALL, "type": "lined", "tint": "black", "pages": 144, "blurb": "Məxmər, xətt rəsmi.", "cover": {"mat": "velvet", "color": "#24382F", "accent": "#B58A3C", "foil": "gold", "font": "serif", "art": "lineart", "ribbon": true}},
+  {"id": "x50", "name": "Günəbaxan", "title": "Günəbaxan", "family": "yellow", "for": ALL, "type": "lined", "tint": "white", "pages": 96, "blurb": "Parça, sadə üz qabığı.", "cover": {"mat": "cloth", "color": "#E8B923", "accent": "#7A5A1E", "foil": "brown", "font": "bold", "art": "none", "pattern": "daisy"}}
+);
+
 /* ===== 04-stiker-ikon.js =====
    Daxili stikerlər (STK), ikonlar (IC), svg(), hydrate().
    Əsas funksiyalar: (yalnız sabitlər/məlumat)
@@ -1535,7 +1852,7 @@ const STK = {
 const stkSvg = (k) => { const d = STK[k] || STK.heart; return `<svg viewBox="0 0 ${d[1]} ${d[2]}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${d[3]}</svg>`; };
 
 const IC = {
-  plus:'<path d="M12 5v14M5 12h14"/>', minus:'<path d="M5 12h14"/>',
+  search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>', plus:'<path d="M12 5v14M5 12h14"/>', minus:'<path d="M5 12h14"/>',
   chevL:'<path d="M15 5l-7 7 7 7"/>', chevR:'<path d="M9 5l7 7-7 7"/>',
   trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
   copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
@@ -1546,6 +1863,7 @@ const IC = {
   type:'<path d="M4 7V5h16v2M9 19h6M12 5v14"/>',
   smile:'<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9.5h.01M15 9.5h.01"/>',
   image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
   video:'<rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3z"/>',
   lock:'<rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
   pen:'<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/>',
@@ -1604,11 +1922,11 @@ function parseSpotify(s) {
   return v && SP_RE.test(v) ? v : null;
 }
 const cleanBox = (r) => {
-  const type = ['text', 'sticker', 'image', 'music', 'video', 'mark', 'draw'].includes(r.type) ? r.type : 'text';
+  const type = ['text', 'sticker', 'image', 'music', 'video', 'audio', 'mark', 'draw'].includes(r.type) ? r.type : 'text';
   const w = clamp(+r.w || 40, type === 'mark' ? 1.5 : type === 'draw' ? 1 : 6, 100);
   let ar = +r.ar, h;
   if (type === 'text') h = clamp(+r.h || 10, 3, 100);
-  else { if (!(ar > 0.02 && ar < 20)) ar = type === 'music' ? 0.2 : 1; h = clamp(w * ar * REL, type === 'mark' || type === 'draw' ? 0.5 : 2, 100); }
+  else { if (!(ar > 0.02 && ar < 20)) ar = type === 'music' || type === 'audio' ? 0.2 : 1; h = clamp(w * ar * REL, type === 'mark' || type === 'draw' ? 0.5 : 2, 100); }
   const base = {
     id: String(r.id || '').replace(/[^a-z0-9]/gi, '').slice(0, 16) || uid(), type,
     x: clamp(+r.x || 0, 0, 100 - w), y: clamp(type === 'draw' ? (+r.y || 0) : (+r.y || 5), type === 'draw' ? 0 : 3.5, 100 - h), w, h
@@ -1627,6 +1945,7 @@ const cleanBox = (r) => {
   if (type === 'sticker') base.kind = STK[r.kind] ? r.kind : 'heart';
   if (type === 'image') { base.img = /^[0-9a-f]{32}$/.test(r.img || '') ? r.img : ''; base.data = typeof r.data === 'string' && r.data.length <= 800000 && /^data:image\/(png|jpeg|gif|webp|svg\+xml);base64,/.test(r.data) ? r.data : ''; base.capT = String(r.capT || '').slice(0, 60); base.capB = String(r.capB || '').slice(0, 60); base.fr = r.fr && FRAMES[r.fr] ? r.fr : ''; base.iar = +r.iar > 0.02 && +r.iar < 20 ? +r.iar : ar; base.fcap = String(r.fcap || '').slice(0, 40); base.pin = PINC[r.pin] ? r.pin : 'red'; }
   if (type === 'video') { base.vid = /^[0-9a-f]{32}$/.test(r.vid || '') ? r.vid : ''; base.lv = /^v[a-z0-9]{4,24}$/i.test(r.lv || '') ? r.lv : ''; base.dur = clamp(+r.dur || 0, 0, 600); base.poster = typeof r.poster === 'string' && r.poster.length <= 30000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(r.poster) ? r.poster : ''; }
+  if (type === 'audio') { base.aud = /^[0-9a-f]{32}$/.test(r.aud || '') ? r.aud : ''; base.la = /^v[a-z0-9]{4,24}$/i.test(r.la || '') ? r.la : ''; base.dur = clamp(+r.dur || 0, 0, 900); }
   if (type === 'music') { base.sp = SP_RE.test(r.sp || '') ? r.sp : ''; base.title = String(r.title || '').slice(0, 60); base.artist = String(r.artist || '').slice(0, 60); base.bg = isHex(r.bg) ? r.bg : ''; base.coverUrl = typeof r.coverUrl === 'string' && r.coverUrl.length < 300 && /^https:\/\/[a-z0-9.-]+\.scdn\.co\/[A-Za-z0-9\/_.-]+$/.test(r.coverUrl) ? r.coverUrl : ''; base.cover = typeof r.cover === 'string' && r.cover.length <= 40000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(r.cover) ? r.cover : ''; }
   return base;
 };
@@ -1796,10 +2115,17 @@ function sbErr(e) {
   const m = String((e && e.message) || e || '');
   if (/Invalid login credentials/i.test(m)) return 'E-poçt və ya giriş şifrəsi düzgün deyil.';
   if (/Email not confirmed/i.test(m)) return 'E-poçt hələ təsdiqlənməyib. Poçtuna göndərilən linkə bas.';
+  if (/passkey/i.test(m) && /(not enabled|disabled|not supported)/i.test(m)) return 'Passkey Supabase-də hələ aktiv edilməyib (Authentication → Passkeys).';
+  if (/NotAllowedError|cancel|abort/i.test(m)) return 'Passkey ləğv edildi.';
+  if (/provider is not enabled|Unsupported provider/i.test(m)) return 'Bu giriş üsulu Supabase-də hələ aktiv edilməyib.';
   if (/rate limit|too many/i.test(m)) return 'Çox cəhd olundu. Bir az gözləyib yenidən yoxla.';
   if (/password/i.test(m) && /(short|least|weak|characters)/i.test(m)) return 'Giriş şifrəsi çox zəifdir. Daha uzun və fərqli şifrə seç.';
   if (/Failed to fetch|NetworkError|network/i.test(m)) return 'İnternet bağlantısı yoxdur və ya Supabase əlçatan deyil.';
-  return 'Alınmadı. Bir az sonra yenidən yoxla.';
+  if (/Invalid API key|apikey|JWT/i.test(m)) return 'Supabase açarı səhv görünür. 00-supabase-ayar.js (SB_CFG) faylında URL və açarı yoxla.';
+  if (/already registered|already exists/i.test(m)) return 'Bu e-poçtla hesab artıq var. “Daxil ol” sekmesinə keç.';
+  if (/signups? (not allowed|are disabled)|disabled/i.test(m)) return 'Supabase-də yeni qeydiyyat söndürülüb. Authentication → Sign In / Providers bölməsində aç.';
+  if (/invalid.*email|email.*invalid/i.test(m)) return 'E-poçt ünvanı Supabase tərəfindən qəbul olunmadı. Düzgün ünvan yaz.';
+  return 'Alınmadı' + (m ? ' (' + m.slice(0, 140) + ')' : '') + '. Bir az sonra yenidən yoxla.';
 }
 
 /* ---------- başlatma ---------- */
@@ -1808,7 +2134,8 @@ async function sbBoot() {
   setTab('login'); $('#a-note').textContent = 'Qeydlərin brauzerində şifrələnir, Supabase yalnız şifrəli məlumat saxlayır.';
   if (!(window.supabase && window.supabase.createClient)) { sbMsg('#a-msg', 'Supabase kitabxanası yüklənmədi. İnternetə bax və səhifəni yenilə. Təhlükəsizlik üçün qeydlər başqa yerdə saxlanılmır.'); $('#a-submit').disabled = true; return; }
   if (!(window.crypto && crypto.subtle)) { sbMsg('#a-msg', 'Şifrələmə bu ünvanda işləmir. Tətbiqi https:// və ya http://localhost ünvanından aç.'); $('#a-submit').disabled = true; return; }
-  SB.c = window.supabase.createClient(SB_CFG.url, SB_CFG.anonKey, {auth: {persistSession: true, autoRefreshToken: true, detectSessionInUrl: true}});
+  SB.c = window.supabase.createClient(SB_CFG.url, SB_CFG.anonKey, {auth: {persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, experimental: {passkey: true}}});
+  await authXSessionGuard();
   SB.c.auth.onAuthStateChange((ev, sess) => {
     if (ev === 'PASSWORD_RECOVERY') { SB.user = sess && sess.user; sbVault('recover'); }
     else if (ev === 'SIGNED_OUT' && SB.user) { sbWipe(); sbTune(); show('auth'); }
@@ -1833,7 +2160,7 @@ function sbTune() {
   const signup = S.tab === 'signup';
   $('#a-name').type = 'email'; $('#a-name').autocomplete = 'email'; $('#a-name').maxLength = 120; $('#a-name').previousElementSibling.textContent = 'E-poçt';
   $('#a-reset').hidden = true; $('#a-accs').hidden = true; $('#a-forgot').hidden = signup;
-  $('#a-pass').previousElementSibling.textContent = 'Giriş şifrəsi'; $('#a-pass').maxLength = 128;
+  $('label[for=a-pass]').textContent = 'Giriş şifrəsi'; $('#a-pass').maxLength = 128;
   if (signup) $('#a-pass2').maxLength = 128;
   $('#a-submit').textContent = signup ? 'Qeydiyyatdan keç' : 'Daxil ol';
   if (!$('#a-msg').textContent || /Hələ qeydiyyat yoxdur/.test($('#a-msg').textContent)) sbMsg('#a-msg', '');
@@ -1845,12 +2172,16 @@ async function sbSubmit(e) {
   try {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { sbMsg('#a-msg', 'Düzgün e-poçt yaz.'); return; }
     if (S.tab === 'login') {
+      authXRemember();
       const {data, error} = await SB.c.auth.signInWithPassword({email, password: pw}); if (error) throw error;
       SB.user = data.user; $('#a-pass').value = ''; await sbAfterLogin();
     } else {
       if (pw.length < 8) { sbMsg('#a-msg', 'Giriş şifrəsi ən azı 8 simvol olmalıdır.'); return; }
       if (pw !== $('#a-pass2').value) { sbMsg('#a-msg', 'Şifrələr eyni deyil.'); return; }
-      const {data, error} = await SB.c.auth.signUp({email, password: pw, options: {emailRedirectTo: SB_REDIRECT()}}); if (error) throw error;
+      const un = $('#a-uname').value.trim();
+      if (!/^[\p{L}\d._-]{3,24}$/u.test(un)) { sbMsg('#a-msg', 'İstifadəçi adı 3–24 simvol olmalıdır (hərf, rəqəm, nöqtə, _ və -).'); return; }
+      authXRemember();
+      const {data, error} = await SB.c.auth.signUp({email, password: pw, options: {emailRedirectTo: SB_REDIRECT(), data: {username: un}}}); if (error) throw error;
       $('#a-pass').value = ''; $('#a-pass2').value = '';
       if (data.session) { SB.user = data.user; await sbAfterLogin(); }
       else { setTab('login'); sbMsg('#a-msg', 'Poçtuna təsdiq linki göndərildi (spam qovluğuna da bax). Linkə basandan sonra daxil ol.', true); }
@@ -1909,7 +2240,8 @@ async function sbVaultSubmit(e) {
 }
 async function sbEnter(isNew) {
   Store.useSb(SB.c, SB.user.id, SB.key);
-  const name = (SB.user.email || 'İstifadəçi').split('@')[0].slice(0, 40);
+  const md = SB.user.user_metadata || {};
+  const name = String(md.username || md.full_name || md.name || (SB.user.email || 'İstifadəçi').split('@')[0]).slice(0, 40);
   S.acc = {id: 'sb', name}; let p = null; try { p = await Store.getProfile(); } catch (e) { console.error(e); sbMsg('#v-msg', 'Verilənlər oxunmadı. Yenidən yoxla.'); SB.key = null; Store.sb = null; return; }
   S.profile = Object.assign({}, p || {}, {name});
   if (!p) { try { await Store.setProfile(S.profile); } catch (e) { console.error(e); } }
@@ -1934,6 +2266,170 @@ function introPlay() {
 }
 function introAbort() { clearTimeout(_introT); }
 
+/* ===== 07d-giris-elave.js =====
+   Giriş ekranının əlavə imkanları: Google/Apple ilə giriş (Supabase-də aktiv edilibsə), "Məni xatırla", istifadəçi adı (qeydiyyatda),
+   şifrəni göstər/gizlət, şifrənin gücü və təkrarın yoxlanması, Məxfilik siyasəti / İstifadə şərtləri pəncərəsi.
+   Maqik link və passkey yoxdur.
+   Əsas funksiyalar: authXWire, authXTune, authXRemember, authXOAuth, pwScore, legalOpen ===== */
+
+const LEGAL_CONTACT = ''; /* istəsən buraya öz əlaqə e-poçtunu yaz: 'salam@sayt.az' */
+const EYE_ON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_OFF = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4M6.5 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7c1.7 0 3.2-.4 4.5-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+
+function pwEye(inp) {
+  if (!inp || inp.parentNode.classList.contains('pwwrap')) return;
+  const w = document.createElement('span'); w.className = 'pwwrap';
+  inp.parentNode.insertBefore(w, inp); w.appendChild(inp);
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'pweye'; b.setAttribute('aria-label', 'Şifrəni göstər'); b.setAttribute('aria-pressed', 'false'); b.title = 'Şifrəni göstər'; b.innerHTML = EYE_ON;
+  b.onclick = () => {
+    const show = inp.type === 'password'; inp.type = show ? 'text' : 'password';
+    b.innerHTML = show ? EYE_OFF : EYE_ON; b.setAttribute('aria-pressed', String(show));
+    const t = show ? 'Şifrəni gizlət' : 'Şifrəni göstər'; b.setAttribute('aria-label', t); b.title = t;
+  };
+  w.appendChild(b);
+}
+/* 0..4 (0 = boş) */
+function pwScore(p) {
+  if (!p) return 0;
+  let s = 0; if (p.length >= 8) s++; if (p.length >= 12) s++;
+  if (/[a-zəıöüçşğ]/.test(p) && /[A-ZƏİÖÜÇŞĞ]/.test(p)) s++;
+  if (/\d/.test(p)) s++; if (/[^\p{L}\d]/u.test(p)) s++;
+  return s <= 2 ? 1 : s === 3 ? 2 : s === 4 ? 3 : 4;
+}
+function authXMeter() {
+  const m = $('#pw-meter'), p = $('#a-pass').value, signup = S.tab === 'signup' && !S.resetId ? true : S.tab === 'signup';
+  m.hidden = !(signup && p);
+  if (m.hidden) return;
+  const sc = pwScore(p), lv = sc <= 1 ? 'weak' : sc === 2 ? 'mid' : 'strong';
+  m.dataset.lv = lv; $$('i', m).forEach((b, i) => b.classList.toggle('on', i < sc));
+  $('#pw-lbl').textContent = sc <= 1 ? 'Zəif' : sc === 2 ? 'Orta' : 'Güclü';
+}
+function authXMatch() {
+  const el = $('#pw-match'), a = $('#a-pass').value, b = $('#a-pass2').value;
+  el.hidden = !(S.tab === 'signup' && b);
+  if (el.hidden) return;
+  const ok = a === b; el.className = 'pwmatch ' + (ok ? 'ok' : 'bad'); el.textContent = ok ? '✓ Şifrələr üst-üstə düşür' : 'Şifrələr eyni deyil';
+}
+/* ekranın vəziyyətinə görə hissələri göstər/gizlət (setTab hər dəfə çağırır) */
+function authXTune() {
+  if (!$('#a-social')) return;
+  const signup = S.tab === 'signup';
+  $('#a-social').hidden = !SB.on || S.resetId;
+  $('#sb-passkey').hidden = signup || !window.PublicKeyCredential;
+  $('#v-pk').hidden = !(SB.on && window.PublicKeyCredential);
+  $('#row-uname').hidden = !(SB.on && signup);
+  $('#row-remember').hidden = !(SB.on && !signup);
+  authXMeter(); authXMatch();
+  $('#a-agree').hidden = !signup; $('#a-links').hidden = signup;
+}
+function authXRemember() {
+  try {
+    const on = $('#a-remember').checked;
+    localStorage.setItem('gunluk_rem', on ? '1' : '0'); sessionStorage.setItem('gunluk_live', '1');
+  } catch (e) {}
+}
+/* "Məni xatırla" seçilməyibsə, brauzer tam bağlanıb açılandan sonra sessiya silinir (sbBoot çağırır) */
+async function authXSessionGuard() {
+  try { if (localStorage.getItem('gunluk_rem') === '0' && !sessionStorage.getItem('gunluk_live')) await SB.c.auth.signOut({scope: 'local'}); } catch (e) {}
+}
+async function authXOAuth(provider) {
+  if (!SB.c) { sbMsg('#a-msg', 'Supabase hazır deyil. Səhifəni yenilə.'); return; }
+  authXRemember();
+  try { const {error} = await SB.c.auth.signInWithOAuth({provider, options: {redirectTo: SB_REDIRECT()}}); if (error) throw error; }
+  catch (e) { console.error(e); sbMsg('#a-msg', sbErr(e)); }
+}
+
+/* ---------- Passkey (Supabase beta, WebAuthn) ---------- */
+const pkOk = () => !!(window.PublicKeyCredential && SB.c && SB.c.auth && SB.c.auth.signInWithPasskey);
+async function authXPasskeyLogin() {
+  if (!pkOk()) { sbMsg('#a-msg', 'Bu brauzer və ya Supabase kitabxanası Passkey-i dəstəkləmir.'); return; }
+  authXRemember(); sbMsg('#a-msg', '');
+  try {
+    const {data, error} = await SB.c.auth.signInWithPasskey(); if (error) throw error;
+    SB.user = data.user; await sbAfterLogin();
+  } catch (e) { console.error(e); sbMsg('#a-msg', sbErr(e)); }
+}
+async function authXPasskeyAdd() {
+  if (!pkOk() || !SB.c.auth.registerPasskey) { sbMsg('#v-msg', 'Bu brauzer Passkey-i dəstəkləmir.'); return; }
+  try {
+    const {error} = await SB.c.auth.registerPasskey(); if (error) throw error;
+    sbMsg('#v-msg', 'Passkey əlavə olundu. Növbəti dəfə “Passkey ilə daxil ol” düyməsini işlədə bilərsən. Qeyd şifrən yenə də lazım olacaq.', true);
+  } catch (e) { console.error(e); sbMsg('#v-msg', sbErr(e)); }
+}
+
+/* ---------- Məxfilik siyasəti və İstifadə şərtləri ---------- */
+const LEGAL_TXT = {
+  az: {
+    privacy: ['Məxfilik siyasəti', [
+      ['Nələri saxlayırıq', 'Hesab yaradanda e-poçt ünvanın və (yazsan) istifadəçi adın saxlanılır. Bloknotların, səhifələrin, şəkillərin və yazıların brauzerində şifrələnir və serverə yalnız şifrəli mətn kimi göndərilir.'],
+      ['Yazılarını kim oxuya bilər', 'Yalnız sən, qeyd şifrəni bilməklə. Server yazılarının məzmununu, başlıqlarını və şəkillərini görmür. Bizim də bunları oxumaq imkanımız yoxdur.'],
+      ['Server nəyi görür', 'E-poçtunu, neçə bloknot və səhifən olduğunu, onların ölçüsünü və son dəyişiklik vaxtını.'],
+      ['Qeyd şifrəsi', 'Qeyd şifrən heç yerə göndərilmir və saxlanılmır. Onu unutsan, yazılarını heç kim, o cümlədən biz, bərpa edə bilməz.'],
+      ['Üçüncü tərəflər', 'Məlumatlar Supabase xidmətində saxlanılır. Google və ya Apple ilə girişi seçsən, bu şirkətlər giriş zamanı öz qaydalarına uyğun olaraq məlumat işləyir. Reklam üçün məlumatını satmırıq və paylaşmırıq.'],
+      ['Cihazda saxlananlar', 'Video qeydlər yalnız cihazında saxlanılır. Brauzer yaddaşında dil seçimi və giriş vəziyyəti kimi kiçik parametrlər qalır.'],
+      ['Silmək və soruşmaq', 'Bloknotlarını istədiyin vaxt özün silə bilərsən. Hesabının silinməsini və ya sualları üçün əlaqə: ']
+    ]],
+    terms: ['İstifadə şərtləri', [
+      ['Xidmət', 'Günlüyüm şəxsi gündəlik və bloknot tətbiqidir. Onu şəxsi məqsədlə istifadə edə bilərsən.'],
+      ['Hesab və şifrələr', 'Giriş və qeyd şifrələrinin təhlükəsizliyinə sən cavabdehsən. Qeyd şifrəsi unudulsa, yazıları bərpa etmək mümkün deyil.'],
+      ['Məzmun', 'Yazdıqların sənə məxsusdur. Qanunsuz məzmun saxlamamalı və başqalarına zərər verməməlisən.'],
+      ['Ehtiyat nüsxə', 'Vacib yazıların surətini ayrıca saxlamağı tövsiyə edirik. Xidmət "olduğu kimi" təqdim olunur və fasiləsiz işləməsinə zəmanət verilmir.'],
+      ['Dəyişikliklər', 'Bu şərtlər və siyasət zamanla yenilənə bilər. Mühüm dəyişiklikləri tətbiqdə bildirəcəyik.']
+    ]]
+  },
+  en: {
+    privacy: ['Privacy policy', [
+      ['What we store', 'When you create an account we store your email address and, if you enter one, your username. Your notebooks, pages, pictures and writing are encrypted in your browser and sent to the server only as ciphertext.'],
+      ['Who can read your writing', 'Only you, with your vault passphrase. The server cannot see the content, titles or pictures, and neither can we.'],
+      ['What the server sees', 'Your email, how many notebooks and pages you have, their size and when they last changed.'],
+      ['Vault passphrase', 'Your vault passphrase is never sent or stored anywhere. If you forget it, nobody, including us, can recover your writing.'],
+      ['Third parties', 'Data is stored with the Supabase service. If you choose to sign in with Google or Apple, those companies process data under their own rules during sign-in. We do not sell or share your data for advertising.'],
+      ['Kept on your device', 'Video notes stay on your device only. Small settings such as your language and sign-in state are kept in the browser.'],
+      ['Deleting and questions', 'You can delete your notebooks at any time. To have your account deleted, or with questions, contact: ']
+    ]],
+    terms: ['Terms of use', [
+      ['The service', 'My Diary is a personal diary and notebook app. You may use it for personal purposes.'],
+      ['Account and passwords', 'You are responsible for keeping your login and vault passwords safe. If the vault passphrase is forgotten, your writing cannot be recovered.'],
+      ['Content', 'What you write belongs to you. Do not store unlawful content or use the service to harm others.'],
+      ['Backups', 'We recommend keeping a separate copy of important writing. The service is provided "as is" with no guarantee of uninterrupted availability.'],
+      ['Changes', 'These terms and the policy may be updated over time. We will announce important changes in the app.']
+    ]]
+  }
+};
+function legalOpen(kind) {
+  const L = LEGAL_TXT[LANG === 'en' ? 'en' : 'az'], d = kind === 'privacy' ? L.privacy : L.terms;
+  const secs = d[1].map(([h, t], i) => `<h3>${esc(h)}</h3><p>${esc(t)}${kind === 'privacy' && i === d[1].length - 1 ? (LEGAL_CONTACT ? esc(LEGAL_CONTACT) : '') : ''}</p>`).join('');
+  const lastNoContact = kind === 'privacy' && !LEGAL_CONTACT;
+  $('#legal-title').textContent = d[0];
+  $('#legal-body').innerHTML = secs;
+  if (lastNoContact) { const ps = $$('#legal-body p'); const p = ps[ps.length - 1]; p.textContent = p.textContent.replace(/(Hesabının silinməsini və ya sualları üçün əlaqə: |To have your account deleted, or with questions, contact: )$/, '').trim(); }
+  $('#legal').hidden = false; $('#legal-close').focus();
+}
+/* kitabın hündürlüyü kartın məzmununa görə böyüyür (Google/Apple düymələri, güc göstəricisi və s. kəsilməsin) */
+function authXFit() {
+  const bk = $('.ab-book'), card = $('#auth .ab-card'); if (!bk || !card) return;
+  const base = innerHeight <= 680 ? 560 : 600;
+  bk.style.setProperty('--h', Math.max(base, Math.min(card.offsetHeight + 64, 1400)) + 'px');
+}
+function authXWire() {
+  if (!$('#a-social')) return;
+  ['#a-pass', '#a-pass2', '#v-pass', '#v-pass2'].forEach(s => pwEye($(s)));
+  $('#a-pass').addEventListener('input', () => { authXMeter(); authXMatch(); });
+  $('#a-pass2').addEventListener('input', authXMatch);
+  $('#sb-google').onclick = () => authXOAuth('google');
+  $('#sb-passkey').onclick = authXPasskeyLogin;
+  $('#v-pk').onclick = authXPasskeyAdd;
+  $('#sb-apple').onclick = () => authXOAuth('apple');
+  $$('[data-legal]').forEach(b => { b.onclick = () => legalOpen(b.dataset.legal); });
+  $('#legal-close').onclick = () => { $('#legal').hidden = true; };
+  $('#legal').addEventListener('click', (e) => { if (e.target.id === 'legal') $('#legal').hidden = true; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#legal').hidden) { $('#legal').hidden = true; } });
+  authXTune();
+  const card = $('#auth .ab-card');
+  if (card && window.ResizeObserver) new ResizeObserver(authXFit).observe(card);
+  addEventListener('resize', authXFit); authXFit();
+}
+
 /* ===== 07-veziyyet-giris.js =====
    Ümumi vəziyyət S, ekran dəyişmə show(), toast(), hesab girişi/qeydiyyatı, logout.
    Əsas funksiyalar: hashPw, weakHash, hashAll, storageNote, renderAccChips, setTab, loadAccounts, bootAuth, openAccount, onAuthSubmit, enterLibrary, logout
@@ -1944,7 +2440,7 @@ const S = {drag: null, mode: 'focus', zooming: false, left: 0, two: true, flippi
 let saveTimer = null, metaTimer = null, toastTimer = null;
 
 const views = ['auth', 'vault', 'quiz', 'suggest', 'library', 'create', 'pcreate', 'editor'];
-const show = (v) => { if (v !== 'editor') { musicStopAll(); vidStop(); } views.forEach(x => { $('#' + x).hidden = x !== v; }); window.scrollTo(0, 0); if (v === 'auth') introPlay(); else introAbort(); };
+const show = (v) => { if (v !== 'editor') { musicStopAll(); vidStop(); audStop(); } views.forEach(x => { $('#' + x).hidden = x !== v; }); window.scrollTo(0, 0); if (v === 'auth') introPlay(); else introAbort(); };
 const toast = (m) => { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 3600); };
 
 async function hashPw(pw, salt) {
@@ -1984,7 +2480,7 @@ function setTab(t) {
   $('#a-reset').hidden = !(t === 'login' && hasAcc());
   $('#a-msg').textContent = ''; $('#a-msg').className = 'msg';
   if (t === 'login' && !hasAcc() && !SB.on) { $('#a-msg').textContent = 'Hələ qeydiyyat yoxdur. Əvvəlcə qeydiyyatdan keç.'; $('#a-msg').className = 'msg ok'; }
-  renderAccChips(); sbTune();
+  renderAccChips(); sbTune(); if (typeof authXTune === 'function') authXTune();
 }
 /* Köhnə tək hesabı yeni hesablar siyahısına köçürür */
 async function loadAccounts() {
@@ -2264,13 +2760,13 @@ const PL_UI = {
   cal: {name: 'Aylıq təqvim', f: [['items', 'lines', 'Həftənin günləri (hər sətir bir gün)'], ['weeks', 'num', 'Həftə sayı', 4, 6, 1], ['h', 'num', 'Xana hündürlüyü (mm)', 12, 30, 1]]}
 };
 let _tc = null;
-const plTW = (t) => { const s = String(t).toLocaleUpperCase('az'); try { _tc = _tc || document.createElement('canvas').getContext('2d'); _tc.font = '650 100px "Instrument Sans", system-ui, sans-serif'; return _tc.measureText(s).width * 2.7 / 100 + .8 * s.length; } catch (e) { return s.length * 2.6; } };
+const plTW = (t) => { const s = String(trx(t)).toLocaleUpperCase(LOC()); try { _tc = _tc || document.createElement('canvas').getContext('2d'); _tc.font = '650 100px "Instrument Sans", system-ui, sans-serif'; return _tc.measureText(s).width * 2.7 / 100 + .8 * s.length; } catch (e) { return s.length * 2.6; } };
 const plSz = (h) => clamp(Math.floor((h - 1) / 1.3 / .3528), 7, 20);
 const plOwn = (m, R, C) => { const o = Array.from({length: R}, () => Array(C).fill(null)); (m || []).forEach(x => { for (let i = x.r; i < x.r + x.rs; i++) for (let j = x.c; j < x.c + x.cs; j++) if (o[i] && j < C) o[i][j] = x; }); return o; };
 const plSame = (o, i, j, i2, j2) => !!(o[i] && o[i][j] && o[i2] && o[i][j] === o[i2][j2]);
 const plHid = (o, i, j) => !!(o[i][j] && !(o[i][j].r === i && o[i][j].c === j));
 const PLB = {
-  head(k, b, y) { const n = b.items.length, gap = 8, iw = (124 - gap * (n - 1)) / n; b.items.forEach((t, i) => { const x = 12 + i * (iw + gap), lw = Math.min(iw * .6, t.length * 1.85 + 2); k.t(x, y + 5.2, U(t), {b: 1, ls: .6}); k.ln(x + lw, y + 5.8, x + iw); k.fld(x + lw, y - .3, iw - lw, 6.4); }); return y + 14; },
+  head(k, b, y) { const n = b.items.length, gap = 8, iw = (124 - gap * (n - 1)) / n; b.items.forEach((t, i) => { const x = 12 + i * (iw + gap), lw = Math.min(iw * .6, trx(t).length * 1.85 + 2); k.t(x, y + 5.2, U(t), {b: 1, ls: .6}); k.ln(x + lw, y + 5.8, x + iw); k.fld(x + lw, y - .3, iw - lw, 6.4); }); return y + 14; },
   rows(k, b, y) {
     if (b.title) { k.title(12, y + 3, U(b.title), plTW(b.title)); y += 6; }
     if (b.mark === 'time') {
@@ -2300,12 +2796,12 @@ const PLB = {
     return y + bh + 4;
   },
   line(k, b, y) {
-    const lw = Math.min(40, b.label.length * 1.9 + 4);
+    const lw = Math.min(40, trx(b.label).length * 1.9 + 4);
     if (b.style === 'pill') { k.bar(12, y, 58, 7, U(b.label)); k.fld(12 + lw, y, 58 - lw - 1, 7); return y + 11; }
     k.rect(12, y, 124, 9, {stroke: 'var(--ink)'}); k.t(14, y + 5.8, U(b.label), {sz: 2.3, b: 1, ls: .5}); k.fld(12 + lw, y + .3, 124 - lw - 2, 8.4); return y + 13;
   },
-  labs(k, b, y) { const lw = clamp(Math.max(...b.items.map(t => t.length)) * 1.9 + 4, 18, 60); b.items.forEach((t, i) => k.lab(12, y + i * b.h, 124, b.h - .5, U(t), lw)); return y + b.items.length * b.h + 4; },
-  banner(k, b, y) { const est = b.text.length * 2.3; k.t(74, y + 6.5, U(b.text), {sz: 3.4, b: 1, a: 'middle', ls: 1}); k.heart(74 - est / 2 - 7, y + 2.3, .17, 1); k.heart(74 + est / 2 + 3, y + 2.3, .17, 1); return y + 12; },
+  labs(k, b, y) { const lw = clamp(Math.max(...b.items.map(t => trx(t).length)) * 1.9 + 4, 18, 60); b.items.forEach((t, i) => k.lab(12, y + i * b.h, 124, b.h - .5, U(t), lw)); return y + b.items.length * b.h + 4; },
+  banner(k, b, y) { const tl = String(trx(b.text)).length, est = LANG === 'en' ? (plTW(b.text) - .8 * tl) * 3.4 / 2.7 + tl : b.text.length * 2.3; k.t(74, y + 6.5, U(b.text), {sz: 3.4, b: 1, a: 'middle', ls: 1}); k.heart(74 - est / 2 - 7, y + 2.3, .17, 1); k.heart(74 + est / 2 + 3, y + 2.3, .17, 1); return y + 12; },
   grid(k, b, y) {
     const cols = b.cols, bw = (124 - 4 * (cols - 1)) / cols, bh = 8 + b.n * b.h;
     b.items.forEach((it, i) => {
@@ -2392,7 +2888,7 @@ function renderPlans() {
 }
 function openPCreate(id) {
   const P = id === '__new' ? {name: 'Mənim planlayıcım', def: 'Mənim planlayıcım', pages: 60, acc: 'rose', spec: BLANK_SPEC()} : (plFind(id) || PLANNERS.gundelik);
-  Object.assign(PC, {id: id === '__new' ? '__new' : P.id || id, title: P.def || P.name, pages: P.pages || 60, acc: P.acc || 'rose', tint: 'white', spec: clone(P.spec), side: 'left', editNb: null});
+  Object.assign(PC, {id: id === '__new' ? '__new' : P.id || id, title: trx(P.def || P.name), pages: P.pages || 60, acc: P.acc || 'rose', tint: 'white', spec: clone(P.spec), side: 'left', editNb: null});
   $('#pc-head').textContent = 'Yeni planlayıcı'; $('#pc-ok').textContent = 'Planlayıcını yarat'; $('#pc-create-only').hidden = false; $('#pc-pagesf').hidden = false; $('#pc-title').value = PC.title; $('#pc-msg').textContent = '';
   PC.undo = []; peReset(); renderPC(); show('pcreate');
 }
@@ -2494,7 +2990,7 @@ function renderPC() {
 }
 function onPCClick(e) {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.k) { const id = b.dataset.k, P = id === '__new' ? null : plFind(id); PC.id = id; PC.spec = clone(P ? P.spec : BLANK_SPEC()); PC.undo = []; if (P) { PC.title = P.def || P.name; PC.acc = P.acc || PC.acc; PC.pages = P.pages || PC.pages; } else PC.title = 'Mənim planlayıcım'; $('#pc-title').value = PC.title; peReset(); renderPC(); return; }
+  if (b.dataset.k) { const id = b.dataset.k, P = id === '__new' ? null : plFind(id); PC.id = id; PC.spec = clone(P ? P.spec : BLANK_SPEC()); PC.undo = []; if (P) { PC.title = trx(P.def || P.name); PC.acc = P.acc || PC.acc; PC.pages = P.pages || PC.pages; } else PC.title = trx('Mənim planlayıcım'); $('#pc-title').value = PC.title; peReset(); renderPC(); return; }
   if (b.dataset.p) PC.pages = +b.dataset.p;
   else if (b.dataset.a) PC.acc = b.dataset.a;
   else if (b.dataset.t) PC.tint = b.dataset.t;
@@ -2587,7 +3083,7 @@ async function createPlanner(e) {
 }
 async function savePCTemplate() {
   if (PC.over) { $('#pc-msg').textContent = 'Səhifə dolub. Sətir sayını azalt.'; return; }
-  const name = ($('#pc-title').value.trim() || 'Mənim planlayıcım').slice(0, 40), list = plCustom().slice();
+  const name = ($('#pc-title').value.trim() || trx('Mənim planlayıcım')).slice(0, 40), list = plCustom().slice();
   if (list.length >= 20) { $('#pc-msg').textContent = 'Ən çox 20 şablon saxlamaq olar. Birini sil.'; return; }
   const id = 'my' + uid().slice(0, 8), item = {id, name, def: name, blurb: 'Özün hazırladığın planlayıcı.', acc: PC.acc, pages: PC.pages, art: (plFind(PC.id) || {}).art || 'frame', spec: cleanSpec(PC.spec)};
   try { S.profile = Object.assign({}, S.profile, {customPlanners: list.concat(item)}); await Store.setProfile(S.profile); PC.id = id; renderPC(); $('#pc-msg').textContent = ''; toast('Şablon saxlanıldı. Rəfdə "Planlayıcı şablonları"nda görünəcək.'); }
@@ -2610,8 +3106,8 @@ const BASE_COLORS = ['#BF8076','#F4C9D4','#F0A5BA','#B3233B','#6B1F2E','#E27D69'
 const ACC_COLORS = ['#E7B3AA','#E2B9B2','#F0A5BA','#E6BEC3','#F3B9C7','#C9A03A','#B58A3C','#E3CBA8','#E2C9A6','#BFD6C6','#8FB6DA','#7C66B0','#8A5A2B','#8E1B2F'];
 const FONT_LBL = Object.fromEntries(Object.entries(FONTSET).map(([k, v]) => [k, v.label]));
 function openCreate(tpl) {
-  if (tpl) Object.assign(C, {title: tpl.title, pages: tpl.pages, cover: cleanCover(tpl.cover), type: tpl.type, tint: tpl.tint});
-  else Object.assign(C, {title: 'Günlüyüm', pages: 96, cover: cleanCover(COVER_DEF), type: 'lined', tint: 'white'});
+  if (tpl) Object.assign(C, {title: trx(tpl.title), pages: tpl.pages, cover: cleanCover(tpl.cover), type: tpl.type, tint: tpl.tint});
+  else Object.assign(C, {title: trx('Günlüyüm'), pages: 96, cover: cleanCover(COVER_DEF), type: 'lined', tint: 'white'});
   const note = $('#c-tpl'); note.hidden = !tpl; if (tpl) note.textContent = `Dizayn: ${tpl.name}. İstədiyin hər şeyi dəyişə bilərsən.`;
   $('#c-title').value = C.title; $('#c-pages').value = C.pages; $('#c-msg').textContent = '';
   renderChoices(); renderPreview(); show('create');
@@ -2803,6 +3299,125 @@ function openVRec() {
   VR.cancelled = false; vidStop(); musicStopAll(); $('#vrec').hidden = false; vrStartCam();
 }
 
+/* ===== 13b-ses-qeydi.js =====
+   Səs qeydi: mikrofonla yaz, səhifəyə oynadıcı qutu kimi qoy.
+   Səs fayl kimi IndexedDB-də (bu cihazda) saxlanılır; Claude bulud rejimində asset kimi yüklənir.
+   Əsas funksiyalar: audWire, openARec, arRecord, arStop, arFinish, saveAudio, audInit, audStop, audFromFile ===== */
+
+const AUD = {cur: null, urls: new Map()};
+const audStop = () => { if (AUD.cur) { try { AUD.cur.pause(); } catch (e) {} AUD.cur = null; } };
+const AR = {stream: null, rec: null, chunks: [], blob: null, t0: 0, timer: 0, dur: 0, cancelled: false, ctx: null, raf: 0};
+const AUD_MAX = 180, AUD_BARS = 30;
+const arMsg = (t) => { $('#ar-msg').textContent = t; };
+const arTime = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+async function audURL(b) {
+  if (b.aud) return '/_blob/' + b.aud;
+  if (b.la) { if (AUD.urls.has(b.la)) return AUD.urls.get(b.la); try { const bl = await VDB.get(b.la); if (bl) { const u = URL.createObjectURL(bl); AUD.urls.set(b.la, u); return u; } } catch (e) { console.error(e); } }
+  return '';
+}
+function audBarsHTML(id) { let h = '', s = 0; for (let i = 0; i < id.length; i++) s = (s * 31 + id.charCodeAt(i)) >>> 0; for (let i = 0; i < AUD_BARS; i++) { s = (s * 1103515245 + 12345) >>> 0; h += `<i style="height:${22 + (s >> 8) % 70}%"></i>`; } return h; }
+/* qutu HTML-i 15-qutular.js-dən çağırılır */
+const audBox = (b) => `<div class="anote"><button class="aplay" type="button" aria-label="Səsi oxut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.5v15l12-7.5z"/></svg></button><span class="abars">${audBarsHTML(b.id)}</span><span class="adur"></span></div>`;
+function audInit(el, b) {
+  const box = el.querySelector('.anote'), btn = box.querySelector('.aplay'); let a = null;
+  const bars = [...box.querySelectorAll('.abars i')];
+  const prog = (p) => { const n = Math.round(p * bars.length); bars.forEach((x, i) => x.classList.toggle('on', i < n)); };
+  const setDur = (cur) => { const d = (a && isFinite(a.duration) && a.duration > 0) ? a.duration : b.dur; box.querySelector('.adur').textContent = d ? (cur ? arTime(cur) + ' / ' : '') + arTime(d) : ''; };
+  setDur(0);
+  btn.addEventListener('click', async ev => {
+    ev.preventDefault(); ev.stopPropagation();
+    if (!a) { const u = await audURL(b); if (!u) { toast('Səs bu cihazda tapılmadı. Başqa cihazda yazılıbsa, orada açıla bilər.'); return; } a = new Audio(u); a.preload = 'auto';
+      a.addEventListener('play', () => box.classList.add('playing')); a.addEventListener('pause', () => box.classList.remove('playing'));
+      a.addEventListener('ended', () => { box.classList.remove('playing'); prog(0); setDur(0); a.currentTime = 0; });
+      a.addEventListener('timeupdate', () => { const d = isFinite(a.duration) && a.duration > 0 ? a.duration : b.dur; if (d) prog(a.currentTime / d); setDur(a.currentTime); }); }
+    if (a.paused) { if (AUD.cur && AUD.cur !== a) AUD.cur.pause(); musicStopAll(); vidStop(); AUD.cur = a; a.play().catch(e => { console.error(e); toast('Səs oynadılmadı.'); }); } else a.pause();
+  });
+}
+function arUI(state) {
+  $('#ar-rec').hidden = state !== 'ready'; $('#ar-stop').hidden = state !== 'rec'; $('#ar-add').hidden = state !== 'done'; $('#ar-redo').hidden = state !== 'done';
+  $('#ar-play').hidden = state !== 'done'; $('#ar-file').hidden = state === 'rec'; $('#ar-meter').hidden = state === 'done';
+}
+function arStopMic() { cancelAnimationFrame(AR.raf); if (AR.ctx) { try { AR.ctx.close(); } catch (e) {} AR.ctx = null; } if (AR.stream) { AR.stream.getTracks().forEach(t => t.stop()); AR.stream = null; } }
+function arClose() {
+  AR.cancelled = true; clearInterval(AR.timer); try { if (AR.rec && AR.rec.state !== 'inactive') AR.rec.stop(); } catch (e) {} arStopMic();
+  const p = $('#ar-play'); p.pause(); if (p.src) { URL.revokeObjectURL(p.src); p.removeAttribute('src'); }
+  AR.blob = null; $('#arec').hidden = true;
+}
+function arMeterLoop(an) {
+  const d = new Uint8Array(an.fftSize), bars = $$('#ar-meter i');
+  const tick = () => { an.getByteTimeDomainData(d); let m = 0; for (let i = 0; i < d.length; i++) m = Math.max(m, Math.abs(d[i] - 128)); const lv = Math.min(1, m / 90);
+    bars.forEach((x, i) => { const k = 1 - Math.abs(i - (bars.length - 1) / 2) / (bars.length / 2); x.style.transform = `scaleY(${.12 + lv * k * .88})`; }); AR.raf = requestAnimationFrame(tick); };
+  tick();
+}
+async function arStartMic() {
+  arUI('ready'); AR.blob = null; $('#ar-timer').textContent = '0:00';
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { arMsg('Bu brauzer və ya səhifə səs yazmağı dəstəkləmir. Aşağıdakı düymə ilə səs faylı seç.'); $('#ar-rec').hidden = true; return; }
+  arMsg('Mikrofon açılır…');
+  try {
+    const st = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true}});
+    if (AR.cancelled) { st.getTracks().forEach(t => t.stop()); return; }
+    AR.stream = st; arMsg('Hazırsan, qırmızı düyməyə bas.');
+    try { const C = window.AudioContext || window.webkitAudioContext; AR.ctx = new C(); const an = AR.ctx.createAnalyser(); an.fftSize = 256; AR.ctx.createMediaStreamSource(st).connect(an); arMeterLoop(an); } catch (e) {}
+  } catch (e) {
+    console.error(e); $('#ar-rec').hidden = true;
+    arMsg(e && e.name === 'NotAllowedError' ? 'Mikrofona icazə verilmədi. Ünvan sətrindəki mikrofon işarəsindən icazə ver və ya aşağıdakı düymə ilə səs faylı seç.' : 'Mikrofon açılmadı. Aşağıdakı düymə ilə səs faylı seç.');
+  }
+}
+function arRecord() {
+  if (!AR.stream) return;
+  const mt = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus'].find(m => MediaRecorder.isTypeSupported(m)) || '';
+  AR.chunks = []; let rec;
+  try { rec = new MediaRecorder(AR.stream, Object.assign(mt ? {mimeType: mt} : {}, {audioBitsPerSecond: 64000})); } catch (e) { console.error(e); arMsg('Qeyd başlamadı.'); return; }
+  AR.rec = rec; rec.ondataavailable = (e) => { if (e.data && e.data.size) AR.chunks.push(e.data); };
+  rec.onstop = () => arFinish(mt);
+  rec.start(250); AR.t0 = Date.now(); arUI('rec'); arMsg('Qeyd gedir…');
+  clearInterval(AR.timer);
+  AR.timer = setInterval(() => { const s = (Date.now() - AR.t0) / 1000; $('#ar-timer').textContent = arTime(s); if (s >= AUD_MAX) arStop(); }, 200);
+}
+function arStop() { clearInterval(AR.timer); try { if (AR.rec && AR.rec.state !== 'inactive') { AR.dur = (Date.now() - AR.t0) / 1000; AR.rec.stop(); } } catch (e) { console.error(e); } }
+function arFinish(mt) {
+  if (AR.cancelled) return;
+  const type = (mt || 'audio/webm').split(';')[0], blob = new Blob(AR.chunks, {type});
+  if (AR.dur < 1 || blob.size < 300) { arMsg('Çox qısa oldu. Yenidən yaz.'); arUI('ready'); return; }
+  if (blob.size > 20 * 1024 * 1024) { arMsg('Səs 20 MB-dan böyük oldu. Daha qısa yaz.'); arUI('ready'); return; }
+  AR.blob = blob; arStopMic(); const p = $('#ar-play'); if (p.src) URL.revokeObjectURL(p.src); p.src = URL.createObjectURL(blob);
+  arUI('done'); arMsg('Dinlə və bəyənsən "Bloknota əlavə et" düyməsinə bas.');
+}
+async function saveAudio(blob, dur) {
+  if (!S.nb || !curBoxes()) { toast('Əvvəlcə səhifənin yüklənməsini gözlə.'); return false; }
+  const pn = S.pageNo, nbId = S.nb.id; let fields = null, local = false;
+  if (Store.assets) { try { const f = new File([blob], 'voice-note.' + (/mp4|m4a|aac/.test(blob.type) ? 'm4a' : /ogg/.test(blob.type) ? 'ogg' : /mpeg|mp3/.test(blob.type) ? 'mp3' : 'webm'), {type: blob.type || 'audio/webm'}); fields = {aud: (await Store.assets.upload(f)).id}; } catch (e) { console.error(e); } }
+  if (!fields) { try { const k = 'v' + uid(); await VDB.put(k, blob); fields = {la: k}; local = true; } catch (e) { console.error(e); toast('Səs saxlanmadı. Yaddaş dolu ola bilər.'); return false; } }
+  if (!S.nb || S.nb.id !== nbId || S.pageNo !== pn) { toast('Səs hazır idi, amma səhifə dəyişdi. Yenidən əlavə et.'); return false; }
+  addBox(Object.assign({type: 'audio', ar: 0.2, w: 62, x: 19, y: 28 + (curBoxes().length % 5) * 5, dur}, fields));
+  toast(local && Store.cloud ? 'Əlavə olundu. Səs yalnız bu cihazda saxlanılıb, başqa cihazda görünməyə bilər.' : 'Səs əlavə olundu. Üzərinə toxunub dinlə.');
+  return true;
+}
+async function audFromFile(f) {
+  if (!f) return; if (!/^audio\//.test(f.type)) { arMsg('Yalnız səs faylı seç.'); return; }
+  if (f.size > 20 * 1024 * 1024) { arMsg('Fayl 20 MB-dan böyükdür. Daha qısa səs seç.'); return; }
+  arMsg('Hazırlanır…'); const u = URL.createObjectURL(f), a = new Audio();
+  try {
+    await new Promise((res, rej) => { a.onloadedmetadata = res; a.onerror = () => rej(new Error('audio')); a.src = u; });
+    const dur = isFinite(a.duration) ? a.duration : 0; if (dur > 600) { arMsg('Səs çox uzundur (10 dəqiqəyə qədər seç).'); return; }
+    if (await saveAudio(f, dur)) arClose();
+  } catch (e) { console.error(e); arMsg('Səs oxunmadı. Başqa fayl seç.'); } finally { URL.revokeObjectURL(u); }
+}
+function openARec() {
+  if (!S.nb || !curBoxes()) { toast('Əvvəlcə səhifənin yüklənməsini gözlə.'); return; }
+  AR.cancelled = false; vidStop(); audStop(); musicStopAll(); $('#arec').hidden = false; arStartMic();
+}
+function audWire() {
+  if (!$('#t-aud')) return;
+  $('#t-aud').onclick = openARec;
+  $('#ar-rec').onclick = arRecord; $('#ar-stop').onclick = arStop; $('#ar-cancel').onclick = arClose;
+  $('#ar-redo').onclick = () => { const p = $('#ar-play'); p.pause(); if (p.src) { URL.revokeObjectURL(p.src); p.removeAttribute('src'); } AR.cancelled = false; arStartMic(); };
+  $('#ar-add').onclick = async () => { if (!AR.blob) return; $('#ar-add').disabled = true; try { if (await saveAudio(AR.blob, AR.dur)) arClose(); } finally { $('#ar-add').disabled = false; } };
+  $('#ar-file').onclick = () => $('#ar-in').click();
+  $('#ar-in').onchange = (e) => { const f = e.target.files && e.target.files[0]; e.target.value = ''; audFromFile(f); };
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#arec').hidden) arClose(); });
+}
+
 /* ===== 14-musiqi.js =====
    Musiqi: Spotify iFrame ilə səhifədə çalmaq, qapaq şəkli, ifaçı adı, avtomatik doldurma, addMusic().
    Əsas funksiyalar: loadSpApi, musicSyncEl, musicSync, musicStop, musicPauseOthers, musicToggle, makeCover, applyCover, parseArtist, fetchArtist, autoFill, addMusic
@@ -2928,6 +3543,7 @@ function boxHTML(b) {
   if (b.type === 'sticker') return g + `<div class="stk">${stkSvg(b.kind)}</div>` + rz;
   if (b.type === 'image') return g + '<div class="img"><img alt="" draggable="false"><span class="cap t"></span><span class="cap b"></span><b class="fcap"></b><i class="tape a"></i><i class="tape b"></i><span class="pin"></span></div>' + rz;
   if (b.type === 'video') return g + `<div class="vnote"><img class="vp" alt="" draggable="false"><video playsinline preload="none"></video><span class="vring"></span><button class="vplay" type="button" aria-label="Videonu oxut"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.5v15l12-7.5z"/></svg></span></button><span class="vdur"></span></div>` + rz;
+  if (b.type === 'audio') return g + audBox(b) + rz;
   if (b.type === 'music') return g + `<div class="mus"><span class="mnote">${MUS_ICON}</span><span class="mtxt"><b class="mt"></b><i class="ma"></i></span><span class="mdev">${DEV}</span><button class="mplay off" type="button">${TRI}</button><span class="mprog"></span></div>` + rz;
   return g + '<textarea spellcheck="false" aria-label="Mətn qutusu"></textarea>' + rz;
 }
@@ -2966,6 +3582,8 @@ function applyBoxStyle(el, b) {
   } else if (b.type === 'video') {
     const im = el.querySelector('img.vp'); if (b.poster) { if (im.getAttribute('src') !== b.poster) im.setAttribute('src', b.poster); } else im.removeAttribute('src');
     el.querySelector('.vdur').textContent = b.dur ? Math.floor(b.dur / 60) + ':' + String(Math.round(b.dur % 60)).padStart(2, '0') : '';
+  } else if (b.type === 'audio') {
+    el.querySelector('.adur').dataset.d = b.dur || '';
   } else if (b.type === 'music') {
     el.querySelector('.mus').style.background = b.bg || '';
     { const nt = el.querySelector('.mnote'), im = nt.querySelector('img'), cv = b.cover || b.coverUrl; if (cv) { if (!im) { nt.innerHTML = '<img alt="" draggable="false" referrerpolicy="no-referrer">'; } const i2 = nt.querySelector('img'); if (i2.getAttribute('src') !== cv) i2.setAttribute('src', cv); } else if (im) nt.innerHTML = MUS_ICON; }
@@ -3020,9 +3638,10 @@ function makeBox(b) {
   if (ta) { ta.value = b.text; ta.addEventListener('input', () => { b.text = ta.value; boxGrow(el, b, ta); touch(); if (ta.scrollHeight > ta.clientHeight + 2) boxSpill(el, b, ta); }); ta.addEventListener('focus', () => select(b.id)); }
   applyBoxStyle(el, b);
   if (b.type === 'video') vidWire(el, b);
+  if (b.type === 'audio') audInit(el, b);
   { const pb = el.querySelector('.mplay'); if (pb) pb.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); musicToggle(b); }); }
   el.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('.mplay') || e.target.closest('.vplay')) { select(b.id); return; }
+    if (e.target.closest('.mplay') || e.target.closest('.vplay') || e.target.closest('.aplay')) { select(b.id); return; }
     if (e.target.classList.contains('rz')) { select(b.id); startDrag(e, el, b, 'size'); return; }
     if (e.target.closest('.grip') || e.target === el || b.type !== 'text') { select(b.id); startDrag(e, el, b, 'move'); return; }
     select(b.id);
@@ -3080,7 +3699,7 @@ function fillPage(el, n) {
   const no = document.createElement('div'); no.className = 'pno'; no.textContent = String(n); el.appendChild(no);
 }
 function renderSlots(left) {
-  vidStop(); S.left = left;
+  vidStop(); audStop(); S.left = left;
   fillPage(pg1, left);
   if (S.two) fillPage(pg2, left + 1); else { pg2.innerHTML = ''; pg2.dataset.no = ''; }
   markActive(); updatePager(); updateHint(); syncFmt(); layout(); pinAuto();
@@ -3294,7 +3913,7 @@ async function pinRelock() {
   const n = PIN.n, L = S.lockd.get(n), boxes = S.pages.get(n); if (!L || !L.key || !boxes) return;
   try { await flush(); while (S.saving) await sleep(60); L.enc = await pinEnc(boxes, L); } catch (er) { console.error(er); toast('Kilidləmək alınmadı.'); return; }
   if (S.dirty.has(n)) { toast('Əvvəlcə dəyişiklik saxlanılmalıdır.'); return; }
-  musicStopAll(); vidStop(); L.key = null; S.pages.delete(n); S.sel = null; PIN.dismissed.add(n); pinClose(); renderSlots(S.left); toast('Səhifə kilidləndi.');
+  musicStopAll(); vidStop(); audStop(); L.key = null; S.pages.delete(n); S.sel = null; PIN.dismissed.add(n); pinClose(); renderSlots(S.left); toast('Səhifə kilidləndi.');
 }
 async function pinRemove() {
   const n = PIN.n; if (!S.lockd.get(n)) return; S.lockd.delete(n); S.dirty.add(n); S.nb.updatedAt = Date.now(); S.metaDirty = true; pinClose(); pinBtn(); await flush(); toast('PIN silindi. Səhifə artıq gizli deyil.');
@@ -3712,7 +4331,7 @@ function buildFmt() {
   }));
   $('#f-dup').onclick = () => { const b = selBox(); if (b) addBox(Object.assign({}, b, {id: uid(), x: Math.min(b.x + 3, 100 - b.w), y: Math.min(b.y + 3, 100 - b.h)})); };
   $('#f-del').onclick = () => {
-    const b = selBox(); if (!b) return; musicStop(b.id); vidStop(); const bs = curBoxes(); bs.splice(bs.indexOf(b), 1);
+    const b = selBox(); if (!b) return; musicStop(b.id); vidStop(); audStop(); const bs = curBoxes(); bs.splice(bs.indexOf(b), 1);
     const el = $(`.tb[data-id="${b.id}"]`, bookEl); if (el) el.remove(); S.sel = null; updateHint(); syncFmt(); touch();
   };
   $('#t-add').onclick = () => addBox();
@@ -3981,8 +4600,8 @@ function drShape(tool, a, b, shift) {
 }
 function drawToggle(on) {
   DR.on = on === undefined ? !DR.on : on;
-  bookEl.classList.toggle('drawing', DR.on); bookEl.classList.toggle('erase', DR.on && DR.tool === 'erase'); bookEl.classList.toggle('fillmode', DR.on && DR.tool === 'fill');
-  $('#t-draw').setAttribute('aria-pressed', String(DR.on)); $('#ctx-draw').hidden = !DR.on;
+  bookEl.classList.toggle('drawing', DR.on); bookEl.classList.toggle('erase', DR.on && (DR.tool === 'erase' || DR.tool === 'delshape')); bookEl.classList.toggle('fillmode', DR.on && DR.tool === 'fill');
+  $('#t-draw').setAttribute('aria-pressed', String(DR.on)); $('#ctx-draw').hidden = !DR.on; if (!DR.on) drEraseRing(false);
   if (DR.on) { select(null); const a = document.activeElement; if (a && a.blur) a.blur(); }
 }
 function drawStroke(pe, pts, sw, o = {}) {
@@ -4002,18 +4621,74 @@ function drawStroke(pe, pts, sw, o = {}) {
 function drawUndo() {
   const bs = curBoxes(); if (!bs) return;
   while (DR.undo.length) {
-    const u = DR.undo.pop(), id = typeof u === 'string' ? u : u.id, i = bs.findIndex(x => x.id === id); if (i < 0) continue;
+    const u = DR.undo.pop();
+    if (u && u.er) {
+      u.made.forEach(mid => { const j = bs.findIndex(x => x.id === mid); if (j >= 0) bs.splice(j, 1); const me = $(`.tb[data-id="${mid}"]`, bookEl); if (me) me.remove(); });
+      u.orig.forEach(ob => { if (!bs.some(x => x.id === ob.id)) addBox(JSON.parse(JSON.stringify(ob))); });
+      select(null); updateHint(); touch(); return;
+    }
+    const id = typeof u === 'string' ? u : u.id, i = bs.findIndex(x => x.id === id); if (i < 0) continue;
     if (typeof u !== 'string') { bs[i].fill = u.prev; const fe = $(`.tb[data-id="${id}"]`, bookEl); if (fe) applyBoxStyle(fe, bs[i]); touch(); return; }
     bs.splice(i, 1); const el = $(`.tb[data-id="${id}"]`, bookEl); if (el) el.remove(); updateHint(); touch(); return;
   }
   toast('Geri qaytarılacaq cızıq yoxdur.');
 }
-function drawErase(cx, cy) {
+/* "Fiquru sil": toxunduğun cızığı/fiquru bütövlükdə silir. */
+function drawDelShape(cx, cy) {
   for (const [dx, dy] of [[0, 0], [7, 0], [-7, 0], [0, 7], [0, -7]]) {
     const t = document.elementFromPoint(cx + dx, cy + dy), el = t && t.closest && t.closest('.tb[data-type="draw"]'); if (!el) continue;
     const bs = curBoxes(), i = bs ? bs.findIndex(x => x.id === el.dataset.id) : -1; if (i < 0) continue;
+    DR.undo.push({er: true, orig: [JSON.parse(JSON.stringify(bs[i]))], made: []}); if (DR.undo.length > 60) DR.undo.shift();
     bs.splice(i, 1); el.remove(); updateHint(); touch(); return;
   }
+}
+/* "Pozan": yalnız silgi dairəsinin toxunduğu hissəni silir, cızığın qalanı yerində qalır. */
+const drEraseR = () => 6 + DR.size * 3; /* səhifə vahidi (eni = 1000) */
+function drPieceBox(pe, P, src, close) {
+  const pw = pe.clientWidth || 1, ph = pe.clientHeight || 1, pad = src.sw / 2 + 2;
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  P.forEach(([x, y]) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); });
+  x0 -= pad; y0 -= pad; x1 += pad; y1 += pad;
+  if (x1 - x0 < 30) { const c = (x0 + x1) / 2; x0 = c - 15; x1 = c + 15; }
+  if (y1 - y0 < 30) { const c = (y0 + y1) / 2; y0 = c - 15; y1 = c + 15; }
+  const bw = x1 - x0, bh = y1 - y0, loc = P.map(([x, y]) => [+(x - x0).toFixed(1), +(y - y0).toFixed(1)]);
+  return addBox({type: 'draw', d: drPoly(loc, close), fill: '', col: src.col, sw: src.sw, op: src.op, x: x0 / 10, y: (y0 / 1000) * pw / ph * 100, w: bw / 10, ar: bh / bw, vw: +bw.toFixed(1), vh: +bh.toFixed(1)});
+}
+function drawErasePart(cx, cy, g) {
+  const t = document.elementFromPoint(cx, cy), pe = t && t.closest && t.closest('.page'); if (!pe || !bookEl.contains(pe)) return;
+  const no = +pe.dataset.no; if (no && no !== S.pageNo) { S.pageNo = no; markActive(); updatePager(); updateHint(); }
+  const bs = curBoxes(); if (!bs) return;
+  const rect = pe.getBoundingClientRect(), pw = pe.clientWidth || 1, ph = pe.clientHeight || 1, U = 1000 / (rect.width || 1);
+  const ex = (cx - rect.left) * U, ey = (cy - rect.top) * U, R = drEraseR();
+  $$('.tb[data-type="draw"]', pe).forEach(el => {
+    const b = bs.find(x => x.id === el.dataset.id); if (!b) return;
+    const x0 = b.x * 10, y0 = b.y / 100 * ph / pw * 1000, bwU = b.w * 10, bhU = b.h / 100 * ph / pw * 1000, sx = bwU / b.vw, sy = bhU / b.vh;
+    if (ex < x0 - R - b.sw || ex > x0 + bwU + R + b.sw || ey < y0 - R - b.sw || ey > y0 + bhU + R + b.sw) return;
+    const path = el.querySelector('path'); if (!path) return;
+    let len = 0; try { len = path.getTotalLength(); } catch (_) { return; }
+    const n = Math.max(2, Math.ceil(len / 2) + 1), pts = [], gone = [];
+    let hit = false;
+    for (let i = 0; i < n; i++) {
+      const q = path.getPointAtLength(len * i / (n - 1)), X = x0 + q.x * sx, Y = y0 + q.y * sy;
+      pts.push([X, Y]); const e = Math.hypot(X - ex, Y - ey) < R + b.sw * 0.25; gone.push(e); if (e) hit = true;
+    }
+    if (!hit) return;
+    let runs = [], cur = [];
+    pts.forEach((p, i) => { if (gone[i]) { if (cur.length) runs.push(cur); cur = []; } else cur.push(p); });
+    if (cur.length) runs.push(cur);
+    if (/Z/i.test(b.d) && !gone[0] && !gone[n - 1] && runs.length > 1) { const last = runs.pop(); runs[0] = last.concat(runs[0]); }
+    if (!g.made.has(b.id) && !g.orig.has(b.id)) g.orig.set(b.id, JSON.parse(JSON.stringify(b)));
+    g.made.delete(b.id);
+    const i = bs.findIndex(x => x.id === b.id); if (i >= 0) bs.splice(i, 1); el.remove();
+    runs.filter(r => r.length >= 2).forEach(r => { const nb = drPieceBox(pe, r.map(p => [+p[0].toFixed(1), +p[1].toFixed(1)]), b, false); if (nb) g.made.add(nb.id); });
+    select(null); updateHint(); touch();
+  });
+}
+function drEraseRing(on, cx, cy) {
+  let r = $('#dr-ring'); if (!on) { if (r) r.hidden = true; return; }
+  if (!r) { r = document.createElement('div'); r.id = 'dr-ring'; document.body.appendChild(r); }
+  const pe = $('.page', bookEl); if (!pe) return; const rect = pe.getBoundingClientRect(), d = 2 * drEraseR() / 1000 * rect.width;
+  r.hidden = false; r.style.width = r.style.height = d + 'px'; r.style.left = (cx - d / 2) + 'px'; r.style.top = (cy - d / 2) + 'px';
 }
 function drawFill(cx, cy) {
   const t = document.elementFromPoint(cx, cy), el = t && t.closest && t.closest('.tb[data-type="draw"]');
@@ -4032,19 +4707,28 @@ function drawWire() {
   const setFill = (c) => { DR.fill = c || null; $$('#dr-fsw .sw').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.c === (c || '')))); if (isHex(c)) $('#dr-fcolor').value = c; };
   fsw.onclick = (e) => { const b = e.target.closest('.sw'); if (b) setFill(b.dataset.c || null); };
   $('#dr-fcolor').oninput = (e) => setFill(e.target.value);
-  const setColor = (c) => { DR.color = c || null; $$('#dr-sw .sw').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.c === (c || '')))); if (isHex(c)) $('#dr-color').value = c; if (DR.tool === 'erase') setTool('pen'); };
+  const setColor = (c) => { DR.color = c || null; $$('#dr-sw .sw').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.c === (c || '')))); if (isHex(c)) $('#dr-color').value = c; if (DR.tool === 'erase' || DR.tool === 'delshape') setTool('pen'); };
   sw.onclick = (e) => { const b = e.target.closest('.sw'); if (b) setColor(b.dataset.c || null); };
   $('#dr-color').oninput = (e) => setColor(e.target.value);
-  const setTool = (t) => { DR.tool = t; $$('#ctx-draw [data-dt]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.dt === t))); bookEl.classList.toggle('erase', DR.on && t === 'erase'); bookEl.classList.toggle('fillmode', DR.on && t === 'fill'); };
+  const setTool = (t) => { DR.tool = t; $$('#ctx-draw [data-dt]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.dt === t))); bookEl.classList.toggle('erase', DR.on && (t === 'erase' || t === 'delshape')); if (t !== 'erase') drEraseRing(false); bookEl.classList.toggle('fillmode', DR.on && t === 'fill'); };
   $$('#ctx-draw [data-dt]').forEach(x => { x.onclick = () => setTool(x.dataset.dt); });
   $('#dr-size').oninput = (e) => { DR.size = +e.target.value; $('#dr-size-v').textContent = DR.size; };
   bookEl.addEventListener('pointerdown', (e) => {
     if (!DR.on || e.button > 0) return;
     const pe = e.target.closest && e.target.closest('.page'); if (!pe || !bookEl.contains(pe)) return;
-    e.preventDefault();
+    e.preventDefault(); e.stopPropagation();
+    if (DR.tool === 'delshape') {
+      drawDelShape(e.clientX, e.clientY);
+      const mv = (ev) => drawDelShape(ev.clientX, ev.clientY), up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); };
+      window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up); return;
+    }
     if (DR.tool === 'erase') {
-      drawErase(e.clientX, e.clientY); DR.cur = {erase: true};
-      const mv = (ev) => drawErase(ev.clientX, ev.clientY), up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); DR.cur = null; };
+      const g = {orig: new Map(), made: new Set()}; drawErasePart(e.clientX, e.clientY, g); drEraseRing(true, e.clientX, e.clientY);
+      const mv = (ev) => { drawErasePart(ev.clientX, ev.clientY, g); drEraseRing(true, ev.clientX, ev.clientY); };
+      const up = () => {
+        window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+        if (g.orig.size) { DR.undo.push({er: true, orig: [...g.orig.values()], made: [...g.made]}); if (DR.undo.length > 60) DR.undo.shift(); }
+      };
       window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up); return;
     }
     if (DR.tool === 'fill') { drawFill(e.clientX, e.clientY); return; }
@@ -4075,6 +4759,8 @@ function drawWire() {
     };
     window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
   }, true);
+  bookEl.addEventListener('pointermove', (e) => { if (DR.on && DR.tool === 'erase' && e.pointerType === 'mouse') drEraseRing(true, e.clientX, e.clientY); });
+  bookEl.addEventListener('pointerleave', () => drEraseRing(false));
   document.addEventListener('keydown', (e) => { if (DR.on && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); drawUndo(); } else if (DR.on && e.key === 'Escape') drawToggle(false); });
 }
 
@@ -4135,6 +4821,137 @@ function syncWire() {
   setInterval(syncTick, 30000);
 }
 
+/* ===== 23f-axtaris.js =====
+   Bloknot daxilində axtarış: söz olan səhifələrin siyahısı, nəticələr arasında keçid və tapılan sözün səhifədə rənglə vurğulanması.
+   Vurğu: mətn qutusu (textarea) içində <mark> olmur, ona görə qutunun üstünə şəffaf "güzgü" qatı qoyulur.
+   Əsas funksiyalar: findOpen, findRun, hlApply, findWire ===== */
+
+const FIND = {q: '', hits: [], idx: -1, tok: 0, timer: 0, hlT: 0, skipped: 0};
+/* hərf/diakritik fərqinə həssas olmayan axtarış (ü=u, ə=e, ı=i, İ=i ...), uzunluq dəyişmir */
+function foldStr(s) {
+  s = String(s); let o = '';
+  for (let i = 0; i < s.length; i++) {
+    let c = s[i]; const d = c.normalize('NFD')[0] || c; c = d.toLowerCase()[0] || d;
+    if (c === 'ə') c = 'e'; else if (c === 'ı') c = 'i';
+    o += c;
+  }
+  return o;
+}
+function boxTexts(b) {
+  if (b.type === 'text') return [b.text];
+  if (b.type === 'image') return [b.capT, b.capB, b.fcap];
+  if (b.type === 'music') return [b.title, b.artist];
+  return [];
+}
+function pageText(boxes) { return (boxes || []).flatMap(boxTexts).filter(Boolean).join('\n'); }
+function snippet(text, f, q) {
+  const i = foldStr(text).indexOf(q); if (i < 0) return null;
+  const a = Math.max(0, i - 28), b = Math.min(text.length, i + q.length + 40);
+  return {pre: (a > 0 ? '…' : '') + text.slice(a, i).replace(/\s+/g, ' '), mid: text.slice(i, i + q.length), post: text.slice(i + q.length, b).replace(/\s+/g, ' ') + (b < text.length ? '…' : '')};
+}
+async function findRun() {
+  const q = foldStr(($('#fb-q').value || '').trim()), tok = ++FIND.tok;
+  FIND.q = q; FIND.hits = []; FIND.idx = -1; FIND.skipped = 0;
+  const list = $('#fb-list'), cnt = $('#fb-count'); list.innerHTML = '';
+  if (!S.nb || q.length < 1) { cnt.textContent = ''; hlApply(); return; }
+  const N = S.nb.pageCount; let done = 0;
+  const scan = (n) => {
+    const bs = S.pages.get(n); if (!bs) return;
+    const txt = pageText(bs), f = foldStr(txt); if (!f.includes(q)) return;
+    let c = 0, p = 0; while ((p = f.indexOf(q, p)) >= 0) { c++; p += q.length; }
+    FIND.hits.push({n, c, sn: snippet(txt, f, q)});
+  };
+  /* əvvəl artıq yüklənmiş səhifələr, sonra qalanları (8-8) yüklə */
+  const todo = []; for (let n = 1; n <= N; n++) { if (S.pages.get(n)) { scan(n); done++; } else todo.push(n); }
+  const render = () => {
+    FIND.hits.sort((a, b) => a.n - b.n);
+    list.innerHTML = FIND.hits.slice(0, 200).map((h, i) => `<li><button type="button" data-i="${i}"><b>Səhifə <span>${h.n}</span></b>${h.c > 1 ? ` <em>×${h.c}</em>` : ''}<span>${esc(h.sn.pre)}<mark>${esc(h.sn.mid)}</mark>${esc(h.sn.post)}</span></button></li>`).join('');
+    const loading = done < N ? ` · ${'Axtarılır…'} ${done}/${N}` : '';
+    cnt.textContent = FIND.hits.length ? `${FIND.hits.length} səhifədə tapıldı${loading}` : (done < N ? `Axtarılır… ${done}/${N}` : 'Nəticə yoxdur');
+    if (done >= N && FIND.skipped) cnt.textContent += ` · ${FIND.skipped} gizli səhifə axtarışa daxil deyil`;
+  };
+  render();
+  let cursor = 0;
+  const worker = async () => {
+    while (cursor < todo.length) {
+      if (tok !== FIND.tok) return;
+      const n = todo[cursor++]; const bs = await ensure(n);
+      if (tok !== FIND.tok) return;
+      if (bs) scan(n); else if (S.lockd.has(n)) FIND.skipped++;
+      done++; if (done % 10 === 0 || done === N) render();
+    }
+  };
+  await Promise.all(Array.from({length: Math.min(8, todo.length)}, worker));
+  if (tok !== FIND.tok) return;
+  render();
+  if (FIND.hits.length && FIND.idx < 0) {
+    const cur = FIND.hits.findIndex(h => h.n >= S.pageNo); findGo(cur < 0 ? 0 : cur, false);
+  }
+  hlApply();
+}
+async function findGo(i, jump = true) {
+  if (!FIND.hits.length) return;
+  FIND.idx = (i + FIND.hits.length) % FIND.hits.length;
+  const h = FIND.hits[FIND.idx];
+  $$('#fb-list button').forEach(b => b.classList.toggle('on', +b.dataset.i === FIND.idx));
+  const on = $('#fb-list button.on'); if (on) on.scrollIntoView({block: 'nearest'});
+  if (jump || S.pageNo !== h.n) { await goPage(h.n, true); }
+  hlSoon(); setTimeout(hlApply, 450);
+  const t = $('.tb mark.hl, .hl-mirror mark', bookEl); if (t) t.scrollIntoView({block: 'center', behavior: 'smooth'});
+}
+/* ---- vurğu ---- */
+const HL_PROPS = ['fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'lineHeight', 'letterSpacing', 'textAlign', 'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft', 'borderTopWidth', 'borderLeftWidth', 'borderRightWidth', 'borderBottomWidth', 'textDecoration'];
+function hlClear() {
+  $$('.hl-mirror', bookEl).forEach(m => m.remove());
+  $$('.hl-hit', bookEl).forEach(m => m.classList.remove('hl-hit'));
+}
+function hlApply() {
+  hlClear();
+  if (!FIND.q || $('#findbar').hidden) return;
+  $$('.tb', bookEl).forEach(el => {
+    const ta = el.querySelector('textarea');
+    if (ta) {
+      const v = ta.value, f = foldStr(v); if (!f.includes(FIND.q)) return;
+      const cs = getComputedStyle(ta), m = document.createElement('div'); m.className = 'hl-mirror'; m.setAttribute('aria-hidden', 'true');
+      HL_PROPS.forEach(p => { m.style[p] = cs[p]; });
+      Object.assign(m.style, {left: ta.offsetLeft + 'px', top: ta.offsetTop + 'px', width: ta.offsetWidth + 'px', height: ta.offsetHeight + 'px', borderStyle: 'solid', borderColor: 'transparent'});
+      let h = '', p = 0, i;
+      while ((i = f.indexOf(FIND.q, p)) >= 0) { h += esc(v.slice(p, i)) + '<mark class="hl">' + esc(v.slice(i, i + FIND.q.length)) + '</mark>'; p = i + FIND.q.length; }
+      m.innerHTML = h + esc(v.slice(p)) + '\n';
+      ta.insertAdjacentElement('afterend', m); m.scrollTop = ta.scrollTop;
+      ta.addEventListener('scroll', () => { m.scrollTop = ta.scrollTop; });
+      return;
+    }
+    $$('.cap, .fcap, .mt, .ma', el).forEach(s => { if (foldStr(s.textContent).includes(FIND.q)) s.classList.add('hl-hit'); });
+  });
+}
+const hlSoon = () => { clearTimeout(FIND.hlT); FIND.hlT = setTimeout(hlApply, 60); };
+function findOpen(on) {
+  const bar = $('#findbar'); on = on === undefined ? bar.hidden : on; bar.hidden = !on;
+  $('#ed-find').setAttribute('aria-pressed', String(on));
+  if (on) { $('#fb-q').focus(); $('#fb-q').select(); if ($('#fb-q').value) findRun(); }
+  else { FIND.tok++; hlClear(); }
+}
+function findWire() {
+  $('#ed-find').onclick = () => findOpen();
+  $('#fb-close').onclick = () => { findOpen(false); };
+  $('#fb-q').addEventListener('input', () => { clearTimeout(FIND.timer); FIND.timer = setTimeout(findRun, 250); });
+  $('#fb-q').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); clearTimeout(FIND.timer); if (!FIND.hits.length || foldStr($('#fb-q').value.trim()) !== FIND.q) findRun(); else findGo(FIND.idx + (e.shiftKey ? -1 : 1)); }
+    else if (e.key === 'Escape') { e.stopPropagation(); findOpen(false); }
+  });
+  $('#fb-next').onclick = () => findGo(FIND.idx + 1);
+  $('#fb-prev').onclick = () => findGo(FIND.idx - 1);
+  $('#fb-list').addEventListener('click', (e) => { const b = e.target.closest('button[data-i]'); if (b) findGo(+b.dataset.i); });
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f' && !$('#editor').hidden && S.nb) { e.preventDefault(); findOpen(true); }
+  });
+  bookEl.addEventListener('input', hlSoon, true);
+  if (window.ResizeObserver) new ResizeObserver(hlSoon).observe(bookEl);
+  window.addEventListener('resize', hlSoon);
+  window.addEventListener('langchange', hlSoon);
+}
+
 /* ===== 24-baslat.js =====
    Başlatma: init() bütün düymələrə hadisələri bağlayır. Bu fayl ən sonda yüklənir.
    Əsas funksiyalar: init
@@ -4180,8 +4997,6 @@ function init() {
   $('#c-title').addEventListener('input', e => { C.title = e.target.value; renderPreview(); $('#c-arts').innerHTML = artTiles(); });
   $('#c-pages').addEventListener('input', e => { const v = Math.round(+e.target.value); if (v >= 8 && v <= 400) { C.pages = v; renderPreview(); $$('#c-presets .chip').forEach(c => c.setAttribute('aria-checked', String(+c.dataset.pages === v))); } });
   $('#c-form').addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.cvin; if (!k) return; C.cover = cleanCover(Object.assign({}, C.cover, {[k]: e.target.value})); renderPreview(); $('#c-arts').innerHTML = artTiles(); if (k !== 'sub') $$(`#c-cover .sw[data-cv="${k}"]`).forEach(s => s.setAttribute('aria-pressed', 'false')); });
-  $('#c-import').onclick = () => $('#c-jfile').click();
-  $('#c-jfile').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (f) importTpls(f); });
   $('#sg-more').onclick = () => { S.sugAll = !S.sugAll; renderSuggest(); };
   if (document.fonts) { document.fonts.addEventListener('loadingdone', refreshCovers); document.fonts.ready.then(refreshCovers); }
   $('#ed-back').onclick = leaveEditor;
@@ -4220,7 +5035,14 @@ function init() {
   { let pn = true; try { pn = localStorage.getItem('gunluk:pen') !== '0'; } catch (e) {} setPen(pn); }
   $('#pen').onclick = () => { setPen(!S.pen); if (S.pen) penSound('tick'); };
   bookEl.addEventListener('input', e => { if (!e.target.matches || !e.target.matches('textarea')) return; const it = e.inputType || '', d = e.data; penSound(/^delete/.test(it) ? 'del' : /Break|Paragraph/.test(it) ? 'enter' : d === ' ' ? 'space' : 'tick'); });
-  pinWire(); frameWire(); chkWire(); emoWire(); sbWire(); drawWire(); syncWire();
+  window.addEventListener('langchange', () => {
+    /* qapaqlar (SVG) dilə görə yenidən çəkilir ki, yazılar çərçivəyə sığsın */
+    const vis = (id) => { const e = document.getElementById(id); return e && !e.hidden; };
+    try { if (vis('library') && typeof renderLibrary === 'function') renderLibrary(); } catch (e) {}
+    try { if (vis('create') && typeof renderChoices === 'function') { renderChoices(); renderPreview(); } } catch (e) {}
+    try { if (vis('suggest') && typeof renderSuggest === 'function') renderSuggest(); } catch (e) {}
+  });
+  langWire(); pinWire(); frameWire(); chkWire(); emoWire(); sbWire(); drawWire(); syncWire(); findWire(); authXWire(); audWire();
   let rzT = 0; window.addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { if (!$('#editor').hidden) applyZoom(); }, 150); });
   /* Klaviatura ilə vərəq çevirmə: End / PageDown = irəli, Home / PageUp = geri. Oxlar (← →) yalnız yazı sahəsində deyilkən işləyir. */
   document.addEventListener('keydown', e => {
