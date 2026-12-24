@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Günlüyüm</title>
+<link rel="icon" type="image/jpeg" href="logo.jpg">
 <style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -675,6 +676,43 @@ input[type="color"].pick{width:34px;height:34px;padding:0;border:0;background:no
 .emo-b:hover{background:var(--bg)}
 </style>
 <style>
+/* ===== 12b-ahsab-masa.css — redaktor: palıd masa fonu + şüşə panellər ===== */
+body:has(#editor:not([hidden])){
+  background-color:#8a5a33;
+  background-image:
+    linear-gradient(rgba(30,16,6,.18),rgba(30,16,6,.34)),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='600'><filter id='w' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.004 0.09' numOctaves='5' seed='7'/><feColorMatrix values='0 0 0 0 .36  0 0 0 0 .2  0 0 0 0 .08  0 0 0 1.5 -.35'/></filter><rect width='100%' height='100%' fill='%23b98253'/><rect width='100%' height='100%' filter='url(%23w)'/><g stroke='%23402410' stroke-opacity='.55' stroke-width='2'><path d='M0 150H900M0 300H900M0 450H900'/></g></svg>");
+  background-size:auto,900px 600px;
+  background-attachment:fixed;
+  min-height:100vh;
+}
+#editor{
+  --surface:rgba(70,44,26,.5); --line:rgba(255,236,210,.28);
+  --fg:#fff4e4; --muted:#ead8bf; --bg:rgba(60,38,22,.4);
+}
+#editor .top,#editor .fmt,#editor .pager,#editor #findbar,#editor .stk-panel{
+  background:rgba(66,42,24,.52);border:1px solid rgba(255,236,210,.22);
+  -webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);
+  color:#fff4e4;border-radius:14px;box-shadow:0 8px 24px -12px rgba(0,0,0,.55);
+}
+#editor .top{padding:8px 12px}
+#editor .pager{padding:8px 12px}
+#editor .top .title-input{color:#fff4e4}
+#editor .top .title-input:hover,#editor .top .title-input:focus{background:rgba(255,255,255,.12);border-color:rgba(255,236,210,.35)}
+#editor .btn,#editor .icon-btn,#editor .select,#editor .input{
+  background:rgba(255,246,232,.16);color:#fff4e4;border:1px solid rgba(255,236,210,.28);
+}
+#editor .btn:hover,#editor .icon-btn:hover{background:rgba(255,246,232,.28)}
+#editor .select option{color:#161A25}
+#editor .btn[aria-pressed="true"],#editor .icon-btn[aria-pressed="true"]{background:rgba(255,246,232,.34)}
+#editor #ed-save{background:#8f9cf5;border-color:#a9b3ff;color:#fff;font-weight:650}
+#editor #ed-save:hover{background:#a1acff}
+#editor .grp .tag{color:#ead8bf}
+/* masa: boz arxa fon yoxdur, kitab tünd göy çərçivədə */
+#editor .desk{background:transparent;border-radius:16px;box-shadow:none}
+#editor .book{background:var(--bk,#1c2a4a);box-shadow:0 24px 50px -14px rgba(0,0,0,.7),0 4px 10px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.08)}
+</style>
+<style>
 /* ===== 13-gizli-sehife.css =====
    PIN: gizli səhifə örtüyü və PIN xanaları.
    Qeyd: faylların yüklənmə sırası index.html-dədir; sonrakı fayl əvvəlkini üstələyə bilər. ===== */
@@ -706,7 +744,6 @@ input[type="color"].pick{width:34px;height:34px;padding:0;border:0;background:no
 #vr-live{transform:scaleX(-1)}
 .vrec-circle .vr-ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 </style>
-<link rel="icon" type="image/jpeg" href="logo.jpg">
 </head>
 <body>
 <div id="lang-sw" role="group" aria-label="Language"><button type="button" data-lang="az" aria-pressed="true" title="Azərbaycanca">AZ</button><button type="button" data-lang="en" aria-pressed="false" title="English">EN</button></div>
@@ -723,6 +760,7 @@ window.addEventListener('error', function (e) {
   if (t && t !== window && (t.src || t.href)) {
     var u = String(t.src || t.href);
     if (!/^(file:|blob:)/.test(u) && u.indexOf(location.origin) !== 0) return;
+    if (/logo\.jpg/.test(u)) return;
     msg = 'FAYL TAPILMADI: ' + u.split('/').pop();
   } else msg = (e.message || 'Xəta') + '   [' + String(e.filename || '').split('/').pop() + ' : sətir ' + e.lineno + ']';
   var b = document.getElementById('dbg');
@@ -740,12 +778,10 @@ window.addEventListener('error', function (e) {
       <div class="ab-page ab-right">
         <div class="ab-ribbon"></div>
         <div class="auth-card ab-card">
-          <div style="text-align: center; margin-bottom: 12px;">
-    <img src="logo.jpg" alt="myDiaryN" style="width: 85px; height: 85px; border-radius: 50%; object-fit: cover; border: 2px solid #556243; box-shadow: 0 4px 10px rgba(85, 98, 67, 0.15);">
-  </div>
-
-  <h1 class="brand">Günlüyüm</h1>
-  <p class="lead">Öz bloknotunu yarat, səhifəsini seç və istədiyin yerə istədiyin kimi yaz.</p>
+    <!-- Giriş formunun tam yuxarısına loqo (logo.jpg faylı index.html ilə eyni qovluqda olmalıdır) -->
+    <div style="text-align: center; margin-bottom: 20px;">
+      <img src="logo.jpg" alt="myDiaryN" onerror="this.parentNode.hidden=true" style="width: 85px; height: 85px; border-radius: 50%; object-fit: cover; border: 2px solid #556243; box-shadow: 0 4px 10px rgba(85, 98, 67, 0.15);">
+    </div>
     <h1 class="brand">Günlüyüm</h1>
     <p class="lead">Öz bloknotunu yarat, səhifəsini seç və istədiyin yerə istədiyin kimi yaz.</p>
     <div class="tabs" role="tablist" aria-label="Giriş və ya qeydiyyat">
@@ -3252,6 +3288,7 @@ async function openNotebook(id) {
   $('#ed-note').textContent = storageNote(); $('#stk-panel').hidden = true; $('#t-stk').setAttribute('aria-expanded', 'false');
   setStatus('');
   slots().forEach(p => { p.innerHTML = ''; p.dataset.no = ''; });
+  try { bookEl.style.setProperty('--bk', darken(coverOf(nb).color, .12)); } catch (e) {}
   S.mode = 'focus'; S.zooming = false; show('editor'); layout(true);
   await goPage(nb.lastPage || 1); layout(true);
 }
