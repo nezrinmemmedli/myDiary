@@ -707,6 +707,7 @@ input[type="color"].pick{width:34px;height:34px;padding:0;border:0;background:no
 </div>
 <script>
 window.addEventListener('error', function (e) {
+  if (String(e.message || '').indexOf('ResizeObserver') !== -1) return;
   var t = e.target, msg;
   if (t && t !== window && (t.src || t.href)) {
     var u = String(t.src || t.href);
